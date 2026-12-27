@@ -992,6 +992,56 @@
   .ap-cap { position: absolute; right: 10px; top: 72px; width: 66px; text-align: center; font: 700 6.5px var(--ui); color: #E8792B; }
   .ap-tap { position: absolute; right: 37px; top: 35px; width: 14px; height: 14px; border-radius: 50%; background: rgba(35,160,106,.45); animation: apTap 2.2s ease-out infinite; }
   @keyframes apTap { 0%, 40% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1); opacity: 1; } 100% { transform: scale(3.4); opacity: 0; } }
+
+  /* ================= Avatars v2 ================= */
+  .ava-eyes { transform-origin: 120px 107px; } .ava-aura { transform-origin: 120px 120px; }
+  .still, .still * { animation: none !important; }
+  .ava-svg { flex: none; } .zoomed { border-radius: 50%; overflow: hidden !important; box-shadow: 0 0 0 2px #D9CCBE; }
+  #ava-mini { width: 68px; height: 68px; }
+  #ava-card.fresh::after { content: 'Nouveau'; position: absolute; right: 14px; bottom: -9px; background: #F4C542; color: #1b1200; font: 800 11px var(--ui); padding: 3px 9px; border-radius: 10px; }
+  .ava-big-wrap { min-height: 172px; }
+  .av-t { text-align: left; font: 700 13px var(--ui); color: rgba(255,255,255,.72); margin: 16px 0 8px; }
+  .av-p { text-align: left; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.7); margin: 14px 0 10px; }
+  .av-next { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .av-next button { display: flex; align-items: center; gap: 9px; text-align: left; border: 0; border-radius: 16px; background: rgba(244,197,66,.12); color: #fff; padding: 8px; min-width: 0; }
+  .av-next span { min-width: 0; } .av-next b { display: block; font: 700 12.5px/1.25 var(--ui); } .av-next small { display: block; font: 500 11.5px/1.3 var(--ui); color: #F4C542; margin-top: 2px; }
+  #av-tabs { position: sticky; top: 118px; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #0f2236; margin: 16px -20px 0; padding: 10px 20px; }
+  #av-peek { position: absolute; left: 0; right: 0; bottom: 100%; height: 141px; box-sizing: border-box; padding-top: 30px; background: #0f2236; text-align: center; line-height: 0; visibility: hidden; pointer-events: none; }
+  #av-tabs.stuck #av-peek { visibility: visible; }
+  #av-tabs button { height: 42px; border: 0; border-radius: 13px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.75); font: 700 13.5px var(--ui); }
+  #av-tabs button.on { background: #23a06a; color: #fff; } #av-tabs span { font-weight: 600; font-size: 11.5px; opacity: .85; }
+  #av-cats { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 6px; scrollbar-width: none; position: relative; } #av-cats::-webkit-scrollbar { display: none; }
+  #av-cats button { position: relative; flex: none; height: 38px; padding: 0 14px; border-radius: 19px; border: 1.5px solid rgba(255,255,255,.16); background: none; color: #fff; font: 600 13px var(--ui); }
+  #av-cats button.on { background: #fff; color: #10233a; border-color: #fff; } #av-cats u { position: absolute; right: 4px; top: 3px; width: 9px; height: 9px; border-radius: 50%; background: #F4C542; }
+  .av-dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px 6px; justify-items: center; }
+  .av-dots button { width: 100%; max-width: 30px; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(255,255,255,.22); padding: 0; } .av-dots button.on { border-color: #fff; box-shadow: 0 0 0 3px #F4C542; }
+  .av-dots.big { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .av-dots.big button { max-width: 48px; }
+  #av-body { min-height: calc(92vh - 360px); }
+  .av-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .av-grid button, .av-sex button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; border: 2px solid transparent; border-radius: 16px; background: rgba(255,255,255,.06); color: #fff; padding: 9px 4px 8px; min-width: 0; }
+  .av-grid b, .av-sex b { font: 600 12px/1.2 var(--ui); } .av-grid i { font: 500 10.5px/1.25 var(--ui); color: rgba(255,255,255,.75); }
+  .av-grid button.on, .av-sex button.on { border-color: #F4C542; background: rgba(244,197,66,.12); }
+  .av-grid button.lock .ava-svg { opacity: .5; filter: saturate(.55); } .av-grid button.lock b { color: rgba(255,255,255,.72); }
+  .av-grid i.nw { position: absolute; top: -5px; right: -3px; background: #F4C542; color: #1b1200; font-weight: 800; padding: 2px 7px; border-radius: 9px; }
+  .av-sex { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .av-sex b { font-size: 14px; font-weight: 700; }
+  .av-path { display: flex; flex-direction: column; gap: 8px; }
+  .av-path > div { position: relative; display: flex; align-items: center; gap: 12px; text-align: left; background: rgba(255,255,255,.05); border-radius: 18px; padding: 10px 12px; }
+  .av-path > div:not(.got) .ava-svg { opacity: .55; } .av-path > div.cur { background: rgba(244,197,66,.13); box-shadow: inset 0 0 0 2px #F4C542; }
+  .av-path > div > div { flex: 1; min-width: 0; } .av-path span { font: 700 11.5px var(--ui); color: #F4C542; } .av-path b { display: block; font: 800 16px/1.25 var(--ui); padding-right: 24px; } .av-path small { display: block; font: 500 12px/1.4 var(--ui); color: rgba(255,255,255,.72); }
+  .av-path em { position: absolute; right: 12px; top: 10px; font: 800 11.5px var(--ui); color: #F4C542; } .av-path .ava-bar { margin: 6px 0 4px; }
+  .av-fam { text-align: left; margin-top: 16px; } .av-fam h4 { margin: 0; font: 800 17px var(--ui); } .av-fam p { margin: 2px 0 10px; font: 500 12.5px var(--ui); color: rgba(255,255,255,.7); }
+  .av-tro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .av-tro button { display: flex; flex-direction: column; align-items: center; text-align: center; border: 0; border-radius: 16px; background: rgba(255,255,255,.05); color: #fff; padding: 11px 8px 10px; min-width: 0; }
+  .av-tro button.got { background: rgba(35,160,106,.2); box-shadow: inset 0 0 0 1.5px rgba(35,160,106,.75); } .av-tro button:not(.got) .av-r { opacity: .72; }
+  .av-tro em { font: 800 11px var(--ui); color: #1b1200; border-radius: 10px; padding: 2px 10px; margin-bottom: 8px; } .av-tro .t0 { background: #E0A06A; } .av-tro .t1 { background: #D5DDE7; } .av-tro .t2 { background: #F6C93B; } .av-tro .t3 { background: #8DE6F5; }
+  .av-r { display: flex; gap: 7px; justify-content: center; } .av-tro b { font: 700 13px/1.25 var(--ui); margin-top: 7px; } .av-tro small { font: 500 11.5px/1.35 var(--ui); color: rgba(255,255,255,.72); margin: 2px 0 6px; }
+  .av-tro .ava-bar { width: 86%; margin-top: auto; } .av-tro i { font: 600 11.5px var(--ui); color: rgba(255,255,255,.75); margin-top: 4px; } .av-tro i.ok { color: #6FE0A8; font-weight: 800; margin-top: auto; }
+  .tro-pop.av2 { cursor: pointer; width: max-content; max-width: min(92vw, 400px); } .tro-pop.av2 .tp-a { flex: none; line-height: 0; } .tro-pop.av2 small { display: block; font: 500 12px/1.35 var(--ui); color: rgba(255,255,255,.8); margin-top: 2px; }
+  .ava-lvup { background: rgba(5,13,24,.94) !important; }
+  @media (max-width: 380px) { #av-tabs button { font-size: 12.5px; padding: 0 2px; } }
+  .lv-win { text-align: center; line-height: 1.5; margin-top: 4px; padding: 0 20px; } .lv-try { margin-top: 12px; height: 48px; padding: 0 26px; border: 0; border-radius: 16px; background: #23a06a; color: #fff; font: 800 16px var(--ui); }
+  .sx-box { width: min(92vw, 400px); box-sizing: border-box; background: #0f2236; border-radius: 26px; padding: 24px 18px 20px; text-align: center; color: #fff; font-family: var(--ui); } .sx-box h3 { margin: 0 0 6px; font-size: 21px; font-weight: 800; } .sx-box p { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.78); } .sx-box small { display: block; margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,.65); }
+  .sx-box .av-sex svg { max-width: 100%; height: auto; } #sex-ask { z-index: 96; }
 </style>
 </head>
 <body>
@@ -1145,17 +1195,11 @@
     <div><b id="ava-s-streak">0</b><span>Jours d'affilée</span></div>
     <div><b id="ava-s-today">0</b><span>XP aujourd'hui</span></div>
   </div>
-  <div class="ava-opt"><span>Haut</span><div class="ava-colors" id="ava-colors"></div></div>
-  <div class="ava-opt"><span>Peau</span><div class="ava-colors" id="ava-skins"></div></div>
-  <div class="ava-opt"><span>Cheveux</span><div class="ava-chips" id="ava-hairs"></div></div>
-  <div class="ava-opt"><span>Couleur</span><div class="ava-colors" id="ava-hcols"></div></div>
-  <div class="ava-opt"><span>Lunettes</span><div class="ava-chips" id="ava-glasses"></div></div>
-  <div class="ava-sec">Fonds <span>débloqués par niveau</span></div><div class="ava-outfits" id="ava-bgs"></div>
-  <div class="ava-sec">Accessoires <span>débloqués par trophée</span></div><div class="ava-outfits" id="ava-accs"></div>
-  <div class="ava-path" id="ava-path"></div>
-  <div class="ava-sec">Tenues</div><div class="ava-outfits" id="ava-outfits"></div>
-  <div class="ava-sec">Trophées <span id="ava-tro-n"></span></div><div class="ava-trophies" id="ava-trophies"></div>
-  <p class="ava-rules">+2 XP par minute de lecture réelle · +5 XP par vidéo de QR code · +10 XP le premier jour de lecture.<br>Un jour sans réviser : ton avatar s'endort et perd 5 % de son XP. Après 3 jours, il peut redescendre de niveau.</p>
+  <div id="av-soon"></div>
+  <div id="av-tabs"><div id="av-peek"></div><button data-tab="habiller">Habiller</button><button data-tab="parcours">Parcours</button><button data-tab="trophees">Trophées <span id="ava-tro-n"></span></button></div>
+  <div id="av-cats"></div>
+  <div id="av-body"></div>
+  <p class="ava-rules">+2 XP par minute de lecture réelle · +5 XP par vidéo de QR code · +10 XP le premier jour de lecture.<br>Un jour sans réviser : ton avatar s'endort et perd 5 % de son XP. Après 3 jours, il peut redescendre de niveau, mais ce que tu as débloqué reste à toi.</p>
 </div></div>
 <div id="onb"><div class="onb-box">
   <button class="onb-skip" id="onb-skip">Passer</button>
@@ -1655,7 +1699,7 @@ const pageTrackObserver = new IntersectionObserver((entries) => {
       if (!doc) return;
       doc.currentPage = num;
       if (typeof saveProgress === 'function') saveProgress(doc);
-      if (typeof avatarPageSeen === 'function') avatarPageSeen(doc, num);
+      if (typeof avaPageSeen === 'function') avaPageSeen(doc, num);
       if (docId === activeDocId) {
         pageInfoEl.textContent = `Page ${num} / ${doc.numPages}`;
       }
@@ -2312,7 +2356,7 @@ async function openBookBytes(buffer, name, key, blob) {
   LIB.put(record).catch(() => {});
   setTimeout(storeLater, 1500);
   markReadToday();
-  if (typeof avaTrophy === 'function') avaTrophy('first_book');
+  if (typeof avaCheck === 'function' && !ava.opened) { ava.opened = 1; avaSave(ava); avaCheck(); }
 
   const id = nextDocId++;
   const container = document.createElement('div');
@@ -2376,7 +2420,7 @@ function markReadToday() {
     if (!days.includes(today)) { days.push(today); localStorage.setItem(DAYS_KEY, JSON.stringify(days.slice(-120))); }
   } catch (e) {}
   syncReminderState();
-  if (typeof avaTrophy === 'function') { const s = streakCount(); if (s >= 7) avaTrophy('streak7'); if (s >= 30) avaTrophy('streak30'); }
+  if (typeof avaCheck === 'function') avaCheck();
 }
 function streakCount() {
   const set = new Set(readDays()); let n = 0; const d = new Date();
@@ -2644,9 +2688,9 @@ function launchVideo(el, url) {
   if (launching) return;
   launching = true;
   if (typeof gainXP === 'function') {
+    const deja = ava.today === dayStr(new Date()) && ava.seen.includes('vid:' + url);
     gainXP(5, 'vid:' + url);
-    ava.vids = (ava.vids || 0) + 1; avaSave(ava);
-    avaTrophy('first_video'); if (ava.vids >= 10) avaTrophy('vid10');
+    if (!deja) { ava.vids = (ava.vids || 0) + 1; avaSave(ava); avaCheck(); } // la même vidéo compte une fois par jour
   }
   vib(12);
   el.classList.remove('tapped'); void el.offsetWidth; el.classList.add('tapped');
@@ -2791,22 +2835,376 @@ syncReminderState();
    Il gagne de l'XP quand on lit, en perd chaque jour sans révision,
    et change d'apparence à chaque niveau. */
 const AVA_KEY = 'lub-avatar';
+/* LEVEL UP BAC – avatars v2 : personnage fille / garçon, coiffures, lunettes, chapeaux, bijoux, tenues, fonds. */
+(function (root) {
+const sh = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k)));
+  return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map((v) => v.toString(16).padStart(2, '0')).join(''); };
+const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b);
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`;
+const S = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const C = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const O = (x, y, a, b, f, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const R = (x, y, w, h, r, f, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const star = (x, y, r, f, e = '') => P('M' + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z', f, e);
+const heart = (x, y, r, f, e = '') => P(`M${x} ${y + r * .95} C${x - r * 1.5} ${y - r * .1} ${x - r * .8} ${y - r * 1.1} ${x} ${y - r * .35} C${x + r * .8} ${y - r * 1.1} ${x + r * 1.5} ${y - r * .1} ${x} ${y + r * .95}Z`, f, e);
+
+/* ---------- Choix libres ---------- */
+const SKINS = ['#F7D9C0', '#EBC09A', '#DBA374', '#C98B5B', '#B27546', '#9A6039', '#824C2C', '#6B3C24', '#56301E', '#432519'];
+const LIPS = ['#D9776F', '#D06C63', '#C46057', '#B9554D', '#AE4B45', '#B9544C', '#C66259', '#D06F65', '#D77A70', '#DB8177'];
+const HAIR_COLORS = [['Noir', '#1B1512'], ['Brun', '#3B2418'], ['Châtain', '#6A3F24'], ['Auburn', '#8E3B1E'], ['Caramel', '#B06A32'], ['Blond', '#D9A441'], ['Bordeaux', '#6E1530'], ['Bleu', '#2456B8'], ['Violet', '#6B35B5'], ['Rose', '#D6438A']];
+const COLORS = [['Vert', '#23A06A'], ['Émeraude', '#0E7C5A'], ['Menthe', '#5CCBA5'], ['Turquoise', '#14B8C4'], ['Ciel', '#5AB2F2'], ['Bleu', '#2F7DE1'], ['Marine', '#1D3A78'], ['Violet', '#8B5CF6'], ['Prune', '#7A2E7E'], ['Rose', '#E0457B'], ['Corail', '#FF7A66'], ['Rouge', '#D8342F'], ['Orange', '#F07F22'], ['Soleil', '#F6B828'], ['Citron', '#C6D93A'], ['Kaki', '#8A8450'], ['Chocolat', '#7B4A2D'], ['Gris', '#7C8796'], ['Noir', '#2A2F3A'], ['Blanc', '#EEF1F5']];
+const GLASS_COLORS = [['Noir', '#1E222B'], ['Écaille', '#7A4524'], ['Doré', '#D9A62E'], ['Argent', '#9BA8B7'], ['Bleu', '#2F6FE0'], ['Rouge', '#D63A3A'], ['Vert', '#1F9A66'], ['Violet', '#8250DF'], ['Rose', '#E4588F'], ['Blanc', '#F4F6FA']];
+
+/* ---------- Coiffures ---------- */
+const HAIRS = {
+  f: [['twa', 'Court naturel'], ['afro', 'Afro'], ['puffs', 'Deux puffs'], ['puff', 'Puff haut'], ['tresses', 'Longues tresses'], ['perles', 'Tresses à perles'], ['nattesbun', 'Nattes et chignon'], ['chignon', 'Chignon'], ['locksf', 'Locks longs'], ['carre', 'Carré'], ['lisse', 'Long lisse'], ['queue', 'Queue de cheval']],
+  g: [['court', 'Court'], ['ras', 'Très court'], ['degrade', 'Dégradé'], ['waves', 'Waves'], ['afrocourt', 'Afro court'], ['hightop', 'High-top'], ['twists', 'Twists'], ['boucles', 'Bouclé'], ['locksg', 'Locks'], ['nattes', 'Nattes collées'], ['crete', 'Crête bouclée'], ['chauve', 'Rasé']],
+};
+const CAP = 'M75 100 C71 60 93 46 120 46 C147 46 169 60 165 100 C162 86 157 78 148 75 C130 70 110 70 92 75 C83 78 78 86 75 100Z';
+function strand(x, y, len, w, c, tex) { // mèche tressée
+  let s = R(x - w / 2, y, w, len, w / 2, c);
+  if (tex) for (let q = y + 7; q < y + len - 3; q += 7) s += S(`M${x - w / 2 + 1.2} ${q - 2.2} L${x} ${q + 1.4} L${x + w / 2 - 1.2} ${q - 2.2}`, tex, 1.5);
+  return s;
+}
+function curls(list, f, hi) { return list.map(([x, y, r]) => C(x, y, r, f)).join('') + (hi ? list.map(([x, y, r]) => S(`M${x - r * .45} ${y - r * .1} A${r * .5} ${r * .5} 0 0 1 ${x + r * .3} ${y - r * .4}`, hi, 1.8, 'opacity=".55"')).join('') : ''); }
+function arc(cx, cy, rx, ry, a0, a1, n, r) { return Array.from({ length: n }, (_, i) => { const a = (a0 + (a1 - a0) * i / (n - 1)) * Math.PI / 180; return [+(cx + rx * Math.cos(a)).toFixed(1), +(cy + ry * Math.sin(a)).toFixed(1), r]; }); }
+function hairParts(h, c, f) {
+  const d = sh(c, .55), l = mix(c, '#ffffff', .28), o = { back: '', mid: '', front: '' };
+  const cap = (op = 1) => P(CAP, f, op < 1 ? `opacity="${op}"` : '');
+  const nape = P('M69 116 C62 60 90 42 120 42 C150 42 178 60 171 116Z', f);
+  const sleek = P('M75 102 C70 58 92 43 120 43 C148 43 170 58 165 102 C162 84 152 74 120 73 C88 74 78 84 75 102Z', f);
+  switch (h) {
+    case 'twa': o.front = cap() + curls(arc(120, 84, 45, 38, 188, 352, 13, 9.5), f, l) + curls([[98, 66, 8], [112, 61, 8], [128, 61, 8], [142, 66, 8]], f, l); break;
+    case 'afro': o.back = C(120, 76, 66, f) + curls(arc(120, 78, 62, 58, 150, 390, 19, 15), f, l); o.front = cap() + curls(arc(120, 92, 42, 32, 196, 344, 9, 8.5), f, l); break;
+    case 'puffs': o.back = curls([[73, 48, 22], [167, 48, 22]], f) + curls([...arc(73, 48, 16, 16, 0, 320, 8, 9), ...arc(167, 48, 16, 16, 0, 320, 8, 9)], f, l); o.front = sleek + S('M120 44 V73', d, 2) + O(87, 61, 7, 4.5, '#F6B828', 'transform="rotate(-46 87 61)"') + O(153, 61, 7, 4.5, '#F6B828', 'transform="rotate(46 153 61)"'); break;
+    case 'puff': o.back = C(120, 36, 25, f) + curls(arc(120, 36, 22, 16, 150, 390, 11, 9.5), f, l); o.front = sleek + S('M84 58 Q120 38 156 58', '#E0457B', 7) + S('M88 72 Q100 60 110 50 M152 72 Q140 60 130 50', d, 1.6); break;
+    case 'tresses': o.back = nape + [74, 84, 156, 166].map((x) => strand(x, 84, 122, 11, c, d)).join(''); o.mid = [73, 83, 157, 167].map((x, i) => strand(x, 126, 78 + (i % 2) * 8, 10, sh(c, 1.15), d)).join(''); o.front = sleek + S('M120 44 V72 M106 46 Q100 60 90 76 M134 46 Q140 60 150 76 M94 51 Q84 62 80 82 M146 51 Q156 62 160 82', d, 1.8); break;
+    case 'perles': o.back = nape + [74, 85, 155, 166].map((x) => strand(x, 84, 66, 10, c, d)).join('') + [74, 85, 155, 166].map((x, i) => C(x, 150, 5.5, ['#F6B828', '#E0457B', '#2F7DE1', '#23A06A'][i]) + C(x, 160, 5.5, ['#E0457B', '#2F7DE1', '#23A06A', '#F6B828'][i])).join(''); o.front = sleek + S('M120 44 V72 M106 46 Q100 60 90 76 M134 46 Q140 60 150 76 M94 51 Q84 62 80 82 M146 51 Q156 62 160 82', d, 1.8) + [[90, 78], [150, 78], [80, 86], [160, 86]].map(([x, y], i) => C(x, y, 3.6, ['#2F7DE1', '#F6B828', '#E0457B', '#23A06A'][i])).join(''); break;
+    case 'nattesbun': o.back = C(120, 32, 21, f) + S('M106 28 Q120 14 134 28 M104 36 Q120 22 136 36 M108 44 Q120 32 132 44', d, 2); o.front = sleek + [-34, -22, -10, 2, 14, 26, 38].map((k) => S(`M${118 + k * 1.05} ${76 + Math.abs(k - 2) * .16} Q${118 + k * .7} 56 ${119 + k * .28} 46`, d, 2)).join(''); break;
+    case 'chignon': o.back = C(120, 33, 20, f) + S('M106 34 Q114 22 130 24 M110 42 Q122 34 134 38', l, 2, 'opacity=".5"'); o.front = sleek + S('M88 70 Q100 54 114 47 M152 70 Q140 54 126 47', l, 2, 'opacity=".45"') + R(107, 43, 26, 6, 3, '#F6B828'); break;
+    case 'locksf': o.back = nape + [70, 80, 90, 150, 160, 170].map((x, i) => strand(x, 84, 116 - (i % 2) * 10, 11, c)).join(''); o.mid = [72, 83, 157, 168].map((x, i) => strand(x, 126, 64 + (i % 2) * 12, 10, sh(c, 1.18))).join('') + [[72, 146], [157, 158], [83, 170]].map(([x, y]) => R(x - 6, y, 12, 6, 2, '#D9A62E')).join(''); o.front = sleek + S('M120 44 Q116 60 108 74 M134 46 Q132 62 128 73 M100 48 Q92 62 86 80 M148 52 Q152 64 154 80', d, 2.4); break;
+    case 'carre': o.back = P('M66 92 C62 48 90 36 120 36 C150 36 178 48 174 92 L176 146 Q160 156 146 150 L94 150 Q80 156 64 146Z', f); o.front = P('M74 118 C64 56 92 42 120 42 C150 42 176 56 166 118 C164 92 158 80 146 74 C128 88 98 88 84 82 C78 92 76 104 74 118Z', f) + S('M100 46 Q88 58 84 76', l, 2.4, 'opacity=".5"'); break;
+    case 'lisse': o.back = P('M64 96 C60 46 90 34 120 34 C150 34 180 46 176 96 L182 196 Q150 210 120 208 Q90 210 58 196Z', f); o.front = P('M73 122 C64 56 92 41 120 41 C148 41 176 56 167 122 C164 96 152 78 120 62 C88 78 76 96 73 122Z', f) + S('M120 42 V62', d, 2) + S('M100 50 Q84 66 79 92 M140 50 Q156 66 161 92', l, 2.2, 'opacity=".4"'); break;
+    case 'queue': o.back = P('M150 42 Q206 34 202 100 Q200 142 182 164 Q186 112 164 74Z', f) + S('M166 50 Q194 58 192 104', l, 2.4, 'opacity=".5"') ; o.front = sleek + S('M86 72 Q108 52 146 50 M98 70 Q118 56 150 54', l, 2, 'opacity=".4"') + O(157, 51, 7, 9, '#E0457B', 'transform="rotate(-30 157 51)"'); break;
+    // garçons
+    case 'court': o.front = P('M73 100 C67 56 92 39 120 39 C148 39 173 56 167 100 C163 86 158 79 148 76 C130 71 110 71 92 76 C82 79 77 86 73 100Z', f) + S('M96 52 Q116 44 140 50', l, 2.4, 'opacity=".45"'); break;
+    case 'ras': o.front = cap(.82); break;
+    case 'degrade': o.front = cap(.38) + P('M85 73 C79 46 98 36 120 36 C142 36 161 46 155 73 C140 69 100 69 85 73Z', f) + S('M98 46 Q118 40 138 45', l, 2.2, 'opacity=".45"'); break;
+    case 'waves': o.front = cap(.95) + S('M90 66 Q105 56 120 58 Q135 60 150 66 M96 57 Q110 50 122 52 Q134 53 145 58 M86 74 Q92 70 98 69 M142 69 Q149 70 154 74', l, 1.8, 'opacity=".45"'); break;
+    case 'afrocourt': o.back = C(120, 78, 54, f); o.front = cap() + curls(arc(120, 82, 49, 44, 186, 354, 15, 10), f, l) + curls([[96, 64, 9], [111, 58, 9], [129, 58, 9], [144, 64, 9]], f, l); break;
+    case 'hightop': o.front = cap(.4) + P('M83 75 L79 34 Q79 22 92 21 L148 21 Q161 22 161 34 L157 75 C140 69 100 69 83 75Z', f) + S('M92 30 L148 30', l, 2.4, 'opacity=".4"') + S('M148 52 L156 46', '#ffffff', 2, 'opacity=".25"'); break;
+    case 'twists': o.front = cap(.55) + P('M80 80 C80 54 100 44 120 44 C140 44 160 54 160 80 C146 71 94 71 80 80Z', f) + [-66, -53, -40, -27, -14, 0, 14, 27, 40, 53, 66].map((a, i) => `<g transform="rotate(${a} 120 96)">` + R(115, 36 + (i % 2) * 4, 10.5, 30, 5.2, i % 2 ? c : sh(c, 1.2)) + S('M116.500 45 L124 48 M116.500 52 L124 55 M116.500 59 L124 62', l, 1.4, 'opacity=".5"') + '</g>').join('') + [92, 105, 118, 131, 144].map((x, i) => strand(x + 1, 58 + Math.abs(i - 2) * 1.5, 18, 9.5, i % 2 ? sh(c, 1.2) : c, l)).join(''); break;
+    case 'boucles': o.front = cap(.42) + curls([[90, 66, 11], [100, 54, 12], [114, 47, 12], [129, 47, 12], [142, 54, 12], [151, 66, 11], [107, 64, 11], [121, 61, 11], [135, 64, 11]], f, l); break;
+    case 'locksg': o.back = nape + [74, 84, 156, 166].map((x, i) => strand(x, 92, 54 - (i % 3 ? 0 : 8), 11, c)).join(''); o.front = P('M74 96 C68 56 92 40 120 40 C148 40 172 56 166 96 C162 84 156 78 148 75 C130 70 110 70 92 75 C84 78 78 84 74 96Z', f) + [[82, 62, 32], [158, 62, 32], [93, 58, 27], [147, 58, 27], [105, 56, 24], [135, 56, 24]].map(([x, y, q]) => strand(x, y, q, 10, sh(c, 1.15))).join('') + S('M110 44 Q108 58 104 70 M120 42 V70 M130 44 Q132 58 136 70', d, 2.4); break;
+    case 'nattes': o.back = [90, 104, 136, 150].map((x) => strand(x, 128, 34, 8, c, d)).join(''); o.front = cap() + [-36, -24, -12, 0, 12, 24, 36].map((k) => S(`M${120 + k * 1.05} ${74 + Math.abs(k) * .2} Q${120 + k * .8} 58 ${120 + k * .5} 47`, mix(c, '#C98B5B', .55), 1.8)).join(''); break;
+    case 'crete': o.front = cap(.38) + curls([[102, 66, 10], [120, 66, 11], [138, 66, 10], [104, 51, 10.5], [120, 49, 11.5], [136, 51, 10.5], [108, 36, 10.5], [122, 31, 11.5], [134, 38, 9.5]], f, l); break;
+    case 'chauve': o.front = O(104, 66, 13, 6, '#ffffff', 'opacity=".22" transform="rotate(-24 104 66)"'); break;
+  }
+  return o;
+}
+
+const LONG = ['tresses', 'perles', 'locksf', 'carre', 'lisse', 'queue', 'locksg', 'nattes'];
+function underHat(h, c, f) { // coiffure aplatie quand un chapeau couvre la tête
+  const l = mix(c, '#ffffff', .28);
+  if (LONG.includes(h)) return hairParts(h, c, f);
+  if (h === 'chauve') return { back: '', mid: '', front: '' };
+  if (['afro', 'puffs', 'puff'].includes(h)) return { back: curls([[70, 104, 15], [170, 104, 15], [66, 118, 12], [174, 118, 12], [76, 92, 11], [164, 92, 11]], f, l), mid: '', front: P(CAP, f) };
+  return { back: '', mid: '', front: P(CAP, f, ['degrade', 'hightop', 'crete', 'boucles', 'twists'].includes(h) ? 'opacity=".45"' : '') };
+}
+
+/* ---------- Lunettes : à la taille du visage ---------- */
+const GLASSES = [['aucune', 'Sans'], ['rondes', 'Rondes'], ['rectangle', 'Rectangle'], ['carrees', 'Carrées'], ['ovales', 'Ovales'], ['papillon', 'Papillon'], ['hexagone', 'Hexagone'], ['demi', 'Demi-cercle'], ['aviateur', 'Aviateur'], ['sport', 'Sport'],
+  ['solrondes', 'Soleil rondes'], ['solcarrees', 'Soleil classiques'], ['solaviateur', 'Soleil aviateur'], ['soldegrade', 'Soleil papillon'], ['coeur', 'Cœurs'], ['etoile', 'Étoiles']];
+function glasses(t, c, u) {
+  if (!t || t === 'aucune') return '';
+  const X = [101, 139], y = 106.5, w = 3.2, cl = 'rgba(255,255,255,.24)';
+  const dark = `url(#${u}g)`;
+  const arms = (x1 = 87, yy = 104) => S(`M${x1} ${yy} L77 ${yy - 2} M${240 - x1} ${yy} L163 ${yy - 2}`, c, w), br = (a = 114, yy = 104) => S(`M${a} ${yy} Q120 ${yy - 4} ${240 - a} ${yy}`, c, w);
+  const two = (fn) => X.map((x, i) => `<g transform="translate(${x} ${y})${i ? ' scale(-1 1)' : ''}">${fn()}</g>`).join('');
+  const st = `stroke="${c}" stroke-width="${w}" stroke-linejoin="round"`;
+  const glint = S('M-7 -3 L-3 -6', '#ffffff', 1.7, 'opacity=".75"');
+  const sun = (d) => two(() => P(d, dark, st) + glint);
+  switch (t) {
+    case 'rondes': return two(() => C(0, 0, 12.6, cl, st)) + br(113.6) + arms(88.4);
+    case 'rectangle': return two(() => R(-13.5, -8, 27, 16, 4, cl, st)) + br(114.5, 103) + arms(87.5, 103);
+    case 'carrees': return two(() => R(-13, -10.5, 26, 21, 5.5, cl, `stroke="${c}" stroke-width="4.2"`)) + br(114, 102) + arms(88, 102);
+    case 'ovales': return two(() => O(0, 0, 13.5, 9.6, cl, st)) + br(114.5) + arms(87.5);
+    case 'papillon': return two(() => P('M-16 -9.5 Q-4 -12 11 -8 Q14 0 9 7 Q0 12 -9 7 Q-14 1 -16 -9.5Z', cl, st)) + br(112.5, 101) + arms(85, 98);
+    case 'hexagone': return two(() => P('M-13.5 0 L-7.5 -11 L7.5 -11 L13.5 0 L7.5 11 L-7.5 11Z', cl, st)) + br(114.5) + arms(87.5);
+    case 'demi': return two(() => P('M-13.5 -8 H13.5 Q14 9 0 10 Q-14 9 -13.5 -8Z', cl) + S('M-13.5 -8 H13.5', c, 4) + S('M13.5 -8 Q14 9 0 10 Q-14 9 -13.5 -8', c, 1)) + br(114.5, 100) + arms(87.5, 99);
+    case 'aviateur': return two(() => P('M-13.5 -7 Q0 -11 12 -8 Q14 5 4 11 Q-10 13 -13.5 -7Z', cl, st)) + S('M113 98 H127', c, 2.2) + br(113, 103) + arms(87.5, 100);
+    case 'sport': return P('M84 98 Q120 90 156 98 Q158 114 140 117 Q128 117 120 109 Q112 117 100 117 Q82 114 84 98Z', dark, `stroke="${c}" stroke-width="3"`) + S('M92 101 L104 98', '#ffffff', 2, 'opacity=".7"') + arms(84, 101);
+    case 'solrondes': return two(() => C(0, 0, 12.8, dark, st) + glint) + br(113.4) + arms(88.2);
+    case 'solcarrees': return sun('M-14.5 -9.5 H12.5 Q14 6 6 10 H-6 Q-14 7 -14.5 -9.5Z') + br(113, 100) + arms(86.5, 99);
+    case 'solaviateur': return sun('M-14 -8 Q0 -12 12.5 -8.5 Q14 6 4 12 Q-11 13 -14 -8Z') + S('M112 97 H128', c, 2.2) + arms(87, 100);
+    case 'soldegrade': return sun('M-17 -10 Q-4 -13 11.5 -8.5 Q14 0 9 8 Q0 13 -10 8 Q-15 1 -17 -10Z') + br(112, 101) + arms(84, 98);
+    case 'coeur': return X.map((x) => heart(x, y - .5, 13.4, dark, st) + S(`M${x - 6} ${y - 5} L${x - 3} ${y - 7}`, '#ffffff', 1.7, 'opacity=".75"')).join('') + br(114, 104) + arms(88, 102);
+    case 'etoile': return X.map((x) => star(x, y, 17, dark, st)).join('') + br(114.5, 102) + arms(87, 102);
+  }
+  return '';
+}
+
+/* ---------- Chapeaux et casques ---------- */
+const HATS = [['aucun', 'Sans'], ['casquette', 'Casquette'], ['envers', "Casquette à l'envers"], ['bandeau', 'Bandeau sport'], ['bob', 'Bob'], ['bonnet', 'Bonnet'], ['beret', 'Béret'], ['paille', 'Chapeau de paille'], ['noue', { f: 'Foulard wax', g: 'Bandana' }], ['toque', 'Toque de diplômé'], ['laurier', 'Couronne de laurier'], ['couronne', 'Couronne royale']];
+const HEADPHONES = [['aucun', 'Sans'], ['ecouteurs', 'Écouteurs'], ['audio', 'Casque audio'], ['gamer', 'Casque gamer'], ['dore', 'Casque doré']];
+const COVER = { casquette: 82, envers: 82, bob: 86, bonnet: 84, beret: 74, paille: 80, noue: 78, toque: 74 };
+function wax(u, a, b, k) { return `<pattern id="${u}${k}" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="${a}"/><circle cx="13" cy="13" r="8.5" fill="${b}"/><circle cx="13" cy="13" r="5" fill="${mix(a, '#ffffff', .75)}"/><circle cx="13" cy="13" r="2.3" fill="${a}"/><path d="M0 0 L5 0 L0 5Z M26 0 L21 0 L26 5Z M0 26 L5 26 L0 21Z M26 26 L21 26 L26 21Z" fill="${mix(b, '#ffffff', .35)}"/></pattern>`; }
+function hat(t, c, sex, u) { // { in: dans le cercle, out: dépasse du cercle }
+  const f = `url(#${u}k)`, d = sh(c, .68), l = mix(c, '#ffffff', .35);
+  switch (t) {
+    case 'casquette': return P('M72 86 C68 48 92 32 120 32 C148 32 172 48 168 86 Q120 68 72 86Z', f) + S('M120 33 V72 M96 38 Q90 54 90 76 M144 38 Q150 54 150 76', d, 1.5, 'opacity=".6"') + P('M80 82 Q122 62 164 80 Q196 84 200 96 Q160 88 116 90 Q94 90 80 82Z', d) + C(120, 33, 4, d) + star(120, 56, 9, '#ffffff', 'opacity=".95"');
+    case 'envers': return P('M72 88 C68 48 92 32 120 32 C148 32 172 48 168 88 Q120 72 72 88Z', f) + P('M98 80 Q120 58 142 80 Q120 73 98 80Z', sh(c, .5)) + R(96, 77, 48, 6, 3, d, 'transform="translate(0 -1)"') + C(120, 33, 4, d);
+    case 'bandeau': return P('M74 86 Q76 70 82 64 Q120 50 158 64 Q164 70 166 86 Q120 66 74 86Z', c) + S('M80 74 Q120 57 160 74', '#ffffff', 3, 'opacity=".9"');
+    case 'bob': return P('M82 78 C78 42 98 32 120 32 C142 32 162 42 158 78Z', f) + P('M56 98 Q76 70 86 70 L154 70 Q164 70 184 98 Q152 84 120 84 Q88 84 56 98Z', d) + S('M64 92 Q90 78 120 78 Q150 78 176 92', l, 1.6, 'stroke-dasharray="5 4" opacity=".7"');
+    case 'bonnet': return P('M72 86 C66 40 94 26 120 26 C146 26 174 40 168 86Z', f) + S('M96 32 Q86 54 86 78 M108 28 Q102 52 102 78 M120 27 V78 M132 28 Q138 52 138 78 M144 32 Q154 54 154 78', d, 1.7, 'opacity=".55"') + R(68, 74, 104, 17, 8.5, d) + C(120, 22, 12, '#ffffff') + curls([[113, 19, 5], [126, 17, 5], [121, 27, 5]], '#EEF1F5');
+    case 'beret': return P('M66 74 Q56 44 100 34 Q152 24 178 50 Q188 66 166 76 Q120 60 72 80Z', f) + S('M74 77 Q120 58 166 75', d, 5) + S('M120 32 q2 -8 7 -10', d, 4);
+    case 'paille': return O(120, 78, 74, 17, '#D9B15E') + O(120, 75, 74, 16, '#EBCB82') + P('M86 74 C82 34 100 28 120 28 C140 28 158 34 154 74 Q120 84 86 74Z', '#EBCB82') + P('M85 62 Q120 74 155 62 L155 74 Q120 85 85 74Z', c) + S('M94 40 Q120 48 146 40 M89 51 Q120 60 151 51 M56 78 Q120 100 184 78', '#C99C48', 1.5, 'opacity=".7"');
+    case 'noue': return sex === 'f'
+      ? P('M73 88 C62 44 90 30 120 30 C150 30 178 44 167 88 Q120 62 73 88Z', `url(#${u}w)`) + P('M120 40 Q92 8 78 26 Q84 46 120 46Z', `url(#${u}w)`) + P('M120 40 Q148 8 162 26 Q156 46 120 46Z', `url(#${u}w)`) + O(120, 43, 11, 9, d) + S('M80 74 Q120 52 160 74', d, 1.8, 'opacity=".6"')
+      : P('M73 86 C68 50 92 38 120 38 C148 38 172 50 167 86 Q120 66 73 86Z', f) + S('M78 78 Q120 60 162 78', '#ffffff', 1.8, 'stroke-dasharray="1 7"') + [[92, 60], [108, 52], [126, 50], [144, 56], [118, 62], [136, 66], [100, 68]].map(([x, y]) => C(x, y, 2.4, '#ffffff')).join('') + P('M164 80 Q184 74 190 88 Q178 88 168 88Z M164 84 Q180 92 178 106 Q168 98 162 90Z', d);
+    case 'laurier': return [0, 1].map((k) => `<g ${k ? 'transform="translate(240 0) scale(-1 1)"' : ''}>` + [[76, 88, -62], [77, 74, -42], [83, 61, -22], [93, 51, 2], [105, 45, 24]].map(([x, y, a]) => O(x, y, 11, 5, '#E8B923', `transform="rotate(${a - 24} ${x} ${y})" stroke="#B8860B" stroke-width="1"`) + O(x + 6, y - 6, 8.5, 4, '#FFDD6B', `transform="rotate(${a + 26} ${x + 6} ${y - 6})"`)).join('') + '</g>').join('') + C(120, 44, 5, '#D8342F');
+  }
+  return '';
+}
+function hatOut(t, c) {
+  if (t === 'toque') return P('M84 60 V78 Q120 94 156 78 V60Z', '#17263D') + P('M52 54 L120 24 L188 54 L120 84Z', '#22395C') + P('M52 54 L120 24 L188 54 L120 40Z', '#2F4C78') + S('M120 54 L180 58 V84', '#F6B828', 3) + P('M175 82 h10 l3 20 h-16Z', '#F6B828') + C(120, 54, 4, '#F6B828');
+  if (t === 'couronne') return P('M80 66 L72 22 L98 44 L120 12 L142 44 L168 22 L160 66 Q120 52 80 66Z', '#F6B828', 'stroke="#C98A0C" stroke-width="2" stroke-linejoin="round"') + S('M83 60 Q120 47 157 60', '#FFE79A', 3) + C(72, 21, 5.5, '#E0457B') + C(120, 12, 6.5, '#2F7DE1') + C(168, 21, 5.5, '#23A06A') + O(120, 45, 6, 7, '#D8342F') + O(97, 50, 4.4, 5.4, '#2F7DE1') + O(143, 50, 4.4, 5.4, '#23A06A');
+  return '';
+}
+function headphones(t, c) {
+  if (t === 'ecouteurs') return [76, 164].map((x) => R(x - 4, 106, 8, 11, 4, '#ffffff', 'stroke="#C3CBD6" stroke-width="1"') + R(x - 2, 115, 4, 13, 2, '#ffffff', 'stroke="#C3CBD6" stroke-width="1"')).join('');
+  const g = t === 'dore', a = g ? '#D9A11E' : t === 'gamer' ? '#20242F' : sh(c, .72), b = g ? '#FFE28A' : t === 'gamer' ? '#39D0F0' : mix(c, '#ffffff', .3);
+  if (!['audio', 'gamer', 'dore'].includes(t)) return '';
+  return S('M72 104 C64 38 96 30 120 30 C144 30 176 38 168 104', a, 9) + S('M76 88 C72 46 98 35 120 35 C142 35 168 46 164 88', b, 2.4, 'opacity=".85"')
+    + [62, 160].map((x) => R(x, 88, 18, 34, 9, a) + R(x + 4, 93, 10, 24, 5, b)).join('') + (t === 'gamer' ? S('M70 120 Q74 142 98 140', a, 4) + O(101, 140, 6, 4, a) + C(71, 105, 3, '#ffffff') + C(169, 105, 3, '#ffffff') : '') + (g ? star(71, 105, 5, '#B8790B') + star(169, 105, 5, '#B8790B') : '');
+}
+
+/* ---------- Bijoux et style : différents pour fille et garçon ---------- */
+const JEWELS = {
+  f: [['aucun', 'Sans'], ['puces', 'Puces perles'], ['creoles', 'Créoles'], ['gouttes', 'Gouttes bleues'], ['etoiles', 'Boucles étoiles'], ['collier', 'Collier de perles'], ['coeur', 'Pendentif cœur'], ['waxb', 'Boucles wax'], ['parure', 'Parure dorée']],
+  g: [['aucun', 'Sans'], ['bois', 'Collier de bois'], ['argent', 'Chaîne argent'], ['plaque', 'Plaque'], ['noeud', 'Nœud papillon'], ['echarpe', 'Écharpe'], ['cravate', 'Cravate'], ['medaille', 'Médaille'], ['or', 'Grosse chaîne dorée']],
+};
+function jewel(t, c) {
+  const L = 76, Q = 164, e = (fn) => fn(L) + fn(Q);
+  switch (t) {
+    case 'puces': return e((x) => C(x, 121, 4, '#ffffff', 'stroke="#C9B7A0" stroke-width="1"'));
+    case 'creoles': return e((x) => `<circle cx="${x}" cy="129" r="9" fill="none" stroke="#E9B62B" stroke-width="3.2"/>`);
+    case 'gouttes': return e((x) => C(x, 119, 2.6, '#E9B62B') + P(`M${x} 122 Q${x + 8} 136 ${x} 141 Q${x - 8} 136 ${x} 122Z`, '#2F7DE1') + C(x - 2, 134, 1.6, '#ffffff', 'opacity=".8"'));
+    case 'etoiles': return e((x) => S(`M${x} 119 V124`, '#E9B62B', 2) + star(x, 132, 8.5, '#F6B828'));
+    case 'waxb': return e((x) => C(x, 119, 2.6, '#E9B62B') + C(x, 131, 9.5, '#F07F22') + C(x, 131, 6, '#ffffff') + C(x, 131, 3, '#0E7C5A'));
+    case 'collier': return arc(120, 160, 25, 24, 12, 168, 11, 3.9).map(([x, y, r]) => C(x, y, r, '#ffffff', 'stroke="#D8CBB8" stroke-width=".9"')).join('');
+    case 'coeur': return S('M97 164 Q120 196 143 164', '#E9B62B', 1.9) + heart(120, 187, 7, '#E0457B', 'stroke="#ffffff" stroke-width="1.2"');
+    case 'parure': return e((x) => C(x, 119, 3, '#E9B62B') + P(`M${x} 122 L${x + 7} 136 L${x} 144 L${x - 7} 136Z`, '#F6B828', 'stroke="#C98A0C" stroke-width="1"')) + S('M95 164 Q120 198 145 164', '#E9B62B', 6) + S('M95 164 Q120 198 145 164', '#FFE79A', 1.6) + [104, 120, 136].map((x, i) => P(`M${x} ${i === 1 ? 184 : 179} l5 9 l-5 7 l-5 -7Z`, '#D8342F', 'stroke="#C98A0C" stroke-width="1"')).join('');
+    case 'bois': return arc(120, 160, 25, 24, 12, 168, 10, 4.5).map(([x, y, r], i) => C(x, y, r, ['#8A4B22', '#D98B3A', '#5A2E16'][i % 3])).join('');
+    case 'argent': return S('M95 164 Q120 202 145 164', '#7F8C9C', 5) + S('M95 164 Q120 202 145 164', '#EEF2F7', 2.8, 'stroke-dasharray="4 3"');
+    case 'plaque': return S('M97 164 Q120 194 143 164', '#A9B4C2', 1.9) + R(113, 181, 14, 21, 4, '#C9D2DC', 'stroke="#8D99A8" stroke-width="1.2"') + S('M117 188 h6 M117 193 h6', '#8D99A8', 1.3);
+    case 'noeud': return P('M120 176 L98 165 Q94 176 98 188Z M120 176 L142 165 Q146 176 142 188Z', c) + R(114, 169, 12, 14, 4, sh(c, .65));
+    case 'echarpe': return P('M88 160 Q120 186 152 160 Q160 170 154 180 Q120 200 86 180 Q80 170 88 160Z', c) + P('M132 184 L152 178 L160 226 L138 230Z', sh(c, .85)) + S('M94 166 Q120 186 146 166 M137 200 L156 196 M139 212 L158 208', '#ffffff', 2.6, 'opacity=".8"');
+    case 'cravate': return P('M112 170 L128 170 L125 182 L132 218 L120 230 L108 218 L115 182Z', c) + P('M112 170 L128 170 L125 182 L115 182Z', sh(c, .7)) + S('M112 200 L129 190 M110 212 L131 201', '#ffffff', 2.4, 'opacity=".65"');
+    case 'medaille': return S('M99 166 L118 198 M141 166 L122 198', '#D8342F', 5) + C(120, 205, 12, '#F6B828', 'stroke="#C98A0C" stroke-width="2"') + star(120, 205, 7, '#ffffff');
+    case 'or': return S('M95 164 Q120 202 145 164', '#C98A0C', 6.6) + S('M95 164 Q120 202 145 164', '#FFDF75', 3.8, 'stroke-dasharray="5 3.4"') + C(120, 193, 9.5, '#F6B828', 'stroke="#C98A0C" stroke-width="1.6"') + `<text x="120" y="197.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7A5200" font-family="Arial,sans-serif">20</text>`;
+  }
+  return '';
+}
+
+/* ---------- Tenues ---------- */
+const OUTFITS = [['tshirt', 'T-shirt'], ['rayures', 'Marinière'], ['polo', 'Polo'], ['uniforme', 'Tenue de lycée'], ['basket', 'Maillot de basket'], ['hoodie', 'Sweat à capuche'], ['carreaux', 'Chemise à carreaux'], ['survet', 'Survêtement'], ['jean', 'Veste en jean'], ['teddy', 'Blouson teddy'], ['wax', { f: 'Robe en pagne', g: 'Chemise en pagne' }], ['labo', 'Blouse de labo'], ['costume', { f: 'Tailleur', g: 'Costume' }], ['supporter', 'Maillot supporter'], ['kita', 'Kita de fête'], ['toge', 'Toge de diplômé'], ['cape', 'Cape de héros'], ['armure', 'Armure dorée']];
+const TB = 'M30 246 C30 198 50 184 88 172 C93 170 96 168 98 164 Q120 190 142 164 C144 168 147 170 152 172 C190 184 210 198 210 246Z';
+const COLLAR = (a, b) => P('M98 163 Q104 176 120 188 L106 200 Q90 184 91 169Z', a) + P('M142 163 Q136 176 120 188 L134 200 Q150 184 149 169Z', a) + S('M106 200 Q90 184 91 169 M134 200 Q150 184 149 169', b, 1.4);
+function outfit(t, c, sex, u) {
+  const f = `url(#${u}t)`, d = sh(c, .68), l = mix(c, '#ffffff', .3), cl = `clip-path="url(#${u}b)"`, neck = (col, w = 6) => S('M98 165 Q120 191 142 165', col, w);
+  const sleeves = '';
+  const wht = '#F6F8FB';
+  switch (t) {
+    case 'rayures': return P(TB, wht) + `<g ${cl}>` + [188, 202, 216, 230].map((y) => R(20, y, 200, 6.5, 0, c)).join('') + '</g>' + neck(c);
+    case 'polo': return P(TB, f) + sleeves + P('M113 186 h14 v26 h-14Z', d) + C(120, 194, 2, '#ffffff') + C(120, 204, 2, '#ffffff') + COLLAR(l, d) + C(160, 206, 4.5, '#ffffff', 'opacity=".9"');
+    case 'uniforme': return sex === 'f'
+      ? P(TB, '#FFFFFF') + S('M120 190 V246 M88 176 Q82 206 84 246 M152 176 Q158 206 156 246', '#C5D0DE', 1.8) + COLLAR('#FFFFFF', '#9FB0C6') + [204, 218, 232].map((y) => C(120, y, 2.2, '#9FB0C6')).join('') + R(136, 204, 24, 21, 3, '#FFFFFF', 'stroke="#9FB0C6" stroke-width="1.6"') + S('M136 211 h24', '#9FB0C6', 1.4) + S('M143 206 V198', '#1F4FA3', 3) + `<g ${cl}>` + R(20, 230, 200, 20, 0, '#1F4FA3') + '</g>'
+      : P(TB, '#C9A66B') + `<g ${cl}>` + S('M120 188 V246', '#9A7A45', 2) + '</g>' + COLLAR('#D9BA84', '#9A7A45') + [[72, 206], [144, 206]].map(([x, y]) => R(x, y, 25, 22, 3, '#C09B5E', 'stroke="#9A7A45" stroke-width="1.5"') + P(`M${x} ${y} h25 v6 l-12.5 5 l-12.5 -5Z`, '#B48E50')).join('') + [204, 218, 232].map((y) => C(120, y, 2, '#7A5E33')).join('') + R(56, 182, 26, 7, 3, '#B48E50', 'transform="rotate(-22 69 185)"') + R(158, 182, 26, 7, 3, '#B48E50', 'transform="rotate(22 171 185)"');
+    case 'basket': return P('M30 246 C30 198 50 184 88 172 C93 170 96 168 98 164 L142 164 C144 168 147 170 152 172 C190 184 210 198 210 246Z', `url(#${u}s)`) + P('M66 246 Q74 208 72 178 L92 170 Q98 196 120 198 Q142 196 148 170 L168 178 Q166 208 174 246Z', f) + S('M92 170 Q98 196 120 198 Q142 196 148 170', '#ffffff', 4) + S('M72 178 Q74 208 66 246 M168 178 Q166 208 174 246', '#ffffff', 4) + `<text x="120" y="226" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff" font-family="Arial,sans-serif">20</text>`;
+    case 'hoodie': return P(TB, f) + sleeves + P('M80 172 Q92 156 100 160 Q120 192 140 160 Q148 156 160 172 Q152 200 120 206 Q88 200 80 172Z', d) + P('M96 166 Q120 198 144 166 Q140 192 120 197 Q100 192 96 166Z', sh(c, .48)) + S('M106 198 L103 226 M134 198 L137 226', '#ffffff', 3.2) + C(103, 229, 3, '#ffffff') + C(137, 229, 3, '#ffffff');
+    case 'carreaux': return P(TB, f) + `<g ${cl}><g stroke="${d}" stroke-width="5" opacity=".55">${[42, 66, 90, 114, 138, 162, 186].map((x) => `<path d="M${x} 160 V246"/>`).join('')}${[186, 208, 230].map((y) => `<path d="M20 ${y} H220"/>`).join('')}</g><g stroke="#ffffff" stroke-width="1.5" opacity=".6">${[54, 78, 102, 126, 150, 174].map((x) => `<path d="M${x} 160 V246"/>`).join('')}${[197, 219].map((y) => `<path d="M20 ${y} H220"/>`).join('')}</g></g>` + S('M120 188 V246', sh(c, .5), 2.4) + COLLAR(l, d) + [206, 220, 234].map((y) => C(120, y, 2.2, '#ffffff')).join('');
+    case 'survet': return P(TB, f) + `<g ${cl}>` + S('M52 188 Q38 210 38 246 M60 184 Q47 210 47 246 M188 188 Q202 210 202 246 M180 184 Q193 210 193 246', '#ffffff', 3.4) + '</g>' + P('M94 160 Q92 176 98 188 L120 200 L142 188 Q148 176 146 160 Q140 180 120 188 Q100 180 94 160Z', d) + S('M120 192 V246', '#E8EDF3', 3) + R(116.5, 198, 7, 12, 2.5, '#C3CBD6');
+    case 'jean': return P(TB, '#3F6FA9') + P('M98 165 Q120 191 142 165 L146 172 L138 246 L102 246 L94 172Z', f) + neck(d, 4) + P('M91 169 L98 163 Q103 178 112 188 L98 206Z M149 169 L142 163 Q137 178 128 188 L142 206Z', '#5C8CC6', 'stroke="#2C5486" stroke-width="1.4"') + S('M102 208 L101 246 M138 208 L139 246', '#2C5486', 2.2) + S('M98 210 V246 M142 210 V246', '#F0C36A', 1.2, 'stroke-dasharray="3 3"') + [[66, 206], [148, 206]].map(([x, y]) => R(x, y, 26, 20, 3, '#3A669C', 'stroke="#2C5486" stroke-width="1.6"') + S(`M${x} ${y + 7} h26`, '#F0C36A', 1.1, 'stroke-dasharray="3 3"') + C(x + 13, y + 7, 2, '#F0C36A')).join('');
+    case 'teddy': return P(TB, wht) + `<g ${cl}>` + P('M64 246 Q74 206 72 160 L168 160 Q166 206 176 246Z', c) + '</g>' + P('M94 160 Q92 172 96 182 L120 200 L144 182 Q148 172 146 160 Q138 180 120 186 Q102 180 94 160Z', d) + S('M97 173 Q104 186 120 194 Q136 186 143 173', '#ffffff', 2.4) + S('M120 198 V246', d, 2) + [208, 224].map((y) => C(120, y, 2.6, '#ffffff')).join('') + `<text x="149" y="216" text-anchor="middle" font-size="23" font-weight="900" fill="#ffffff" stroke="${d}" stroke-width="1" font-family="Georgia,serif">B</text>`;
+    case 'wax': return sex === 'f'
+      ? P('M30 246 C30 198 50 184 88 172 C93 170 96 168 98 164 L142 164 C144 168 147 170 152 172 C190 184 210 198 210 246Z', `url(#${u}s)`) + P('M62 246 Q74 214 66 184 Q92 196 120 196 Q148 196 174 184 Q166 214 178 246Z', `url(#${u}w)`) + P('M40 214 Q44 186 74 176 Q86 190 72 212 Q56 222 40 214Z M200 214 Q196 186 166 176 Q154 190 168 212 Q184 222 200 214Z', `url(#${u}w)`) + S('M66 184 Q92 197 120 197 Q148 197 174 184', '#F6B828', 4) + S('M40 214 Q56 223 72 212 M200 214 Q184 223 168 212', '#F6B828', 3.4)
+      : P(TB, `url(#${u}w)`) + P('M112 178 L128 178 L126 222 L114 222Z', sh(c, .55)) + COLLAR(sh(c, .55), '#F6B828') + S('M112 184 V222 H128 V184', '#F6B828', 1.8) + [198, 212].map((y) => C(120, y, 2.2, '#F6B828')).join('');
+    case 'labo': return P(TB, '#FFFFFF') + P('M98 165 Q120 191 142 165 L138 172 L124 222 L116 222 L102 172Z', f) + P('M98 163 L88 171 L92 192 L84 198 L116 236 L120 226Z M142 163 L152 171 L148 192 L156 198 L124 236 L120 226Z', '#EEF2F7', 'stroke="#B8C4D4" stroke-width="1.6" stroke-linejoin="round"') + R(150, 212, 26, 22, 3, '#FFFFFF', 'stroke="#B8C4D4" stroke-width="1.6"') + S('M156 212 V202 M162 212 V204', '#D8342F', 3) + S('M168 212 V203', '#2F7DE1', 3);
+    case 'costume': { const s = sh(c, .62); return P(TB, wht) + (sex === 'g' ? P('M113 180 L127 180 L125 190 L131 224 L120 236 L109 224 L115 190Z', '#D8342F') : P('M104 176 Q120 196 136 176 L128 214 L112 214Z', mix(c, '#ffffff', .75))) + P('M30 246 C30 198 50 184 92 170 L98 178 L116 238 L117 246Z M210 246 C210 198 190 184 148 170 L142 178 L124 238 L123 246Z', s) + P('M92 169 L84 188 L94 194 L88 202 L116 240 L102 196Z M148 169 L156 188 L146 194 L152 202 L124 240 L138 196Z', sh(c, .82)) + R(158, 206, 20, 4, 1, sh(c, .4)) + P('M160 206 l4 -8 l5 5 l4 -6 l3 9Z', '#ffffff') + C(120, 242, 2.4, '#F6B828'); }
+    case 'supporter': return P(TB, '#F47B14') + `<g ${cl}>` + P('M20 232 H220 V246 H20Z', '#0E9A5D') + P('M20 224 H220 V232 H20Z', '#ffffff') + P('M30 246 C30 214 40 198 54 188 L62 194 Q48 212 46 246Z M210 246 C210 214 200 198 186 188 L178 194 Q192 212 194 246Z', '#0E9A5D') + '</g>' + neck('#0E9A5D', 7) + neck('#ffffff', 2) + `<text x="120" y="220" text-anchor="middle" font-size="23" font-weight="900" fill="#ffffff" font-family="Arial,sans-serif">BAC</text>`;
+    case 'kita': { const st = (y) => [['#D8342F', 0], ['#F6B828', 9], ['#0E7C5A', 18], ['#1D3A78', 27]].map(([q, o]) => `<path d="M-40 ${y + o} H300" stroke="${q}" stroke-width="9"/>`).join(''); return P('M30 246 C30 198 50 184 88 172 C93 170 96 168 98 164 L142 164 C144 168 147 170 152 172 C190 184 210 198 210 246Z', sex === 'f' ? wht : `url(#${u}s)`) + `<clipPath id="${u}q"><path d="M30 246 C30 198 50 184 88 170 L104 168 Q142 196 190 246Z M30 246 L210 246 L206 226 Q120 206 34 222Z"/></clipPath><g clip-path="url(#${u}q)"><g transform="rotate(28 120 200)">${[90, 126, 162, 198, 234, 270].map(st).join('')}${[60, 100, 140, 180, 220].map((x) => `<path d="M${x} 60 V320" stroke="#F6B828" stroke-width="3" opacity=".55"/>`).join('')}${[78, 120, 162, 204].map((x, i) => [112, 148, 184, 220, 256].map((y) => `<path d="M${x} ${y} l6 6 l-6 6 l-6 -6Z" fill="#ffffff" opacity=".8"/>`).join('')).join('')}</g></g>` + S('M104 168 Q142 196 190 246', '#B8790B', 3); }
+    case 'toge': return P(TB, '#1C2B45') + P('M98 165 Q120 191 142 165 L132 178 L120 200 L108 178Z', '#ffffff') + P('M88 172 L98 163 L120 212 L142 163 L152 172 L128 246 L112 246Z', c, 'opacity=".98"') + S('M88 172 L112 246 M152 172 L128 246', '#F6B828', 2.6) + star(103, 212, 5, '#F6B828') + star(137, 212, 5, '#F6B828');
+    case 'cape': return P('M12 246 Q20 196 70 172 L94 160 Q120 176 146 160 L170 172 Q220 196 228 246Z', sh('#D8342F', .72)) + P('M50 246 C50 204 62 188 90 174 L98 164 Q120 190 142 164 L150 174 C178 188 190 204 190 246Z', f) + P('M78 170 Q96 158 98 160 Q120 194 142 160 Q150 160 162 170 Q146 198 120 202 Q94 198 78 170Z', '#D8342F') + C(98, 184, 5, '#F6B828') + C(142, 184, 5, '#F6B828') + P('M120 200 l21 6 q0 22 -21 32 q-21 -10 -21 -32Z', '#F6B828', 'stroke="#ffffff" stroke-width="1.6"') + `<text x="120" y="226" text-anchor="middle" font-size="20" font-weight="900" fill="${d}" font-family="Arial,sans-serif">20</text>`;
+    case 'armure': return P(TB, `url(#${u}o)`) + P('M22 226 Q24 184 66 176 Q88 188 80 214 Q56 210 34 236Z M218 226 Q216 184 174 176 Q152 188 160 214 Q184 210 206 236Z', '#FFD75A', 'stroke="#B8790B" stroke-width="2.2"') + S('M34 216 Q48 194 74 194 M206 216 Q192 194 166 194', '#B8790B', 2) + P('M92 170 Q120 200 148 170 L146 184 Q120 212 94 184Z', '#B8790B') + S('M120 206 V246 M92 222 Q120 236 148 222', '#B8790B', 2.4) + P('M120 200 l12 12 l-12 14 l-12 -14Z', '#2F7DE1', 'stroke="#ffffff" stroke-width="1.8"') + S('M88 196 Q92 214 90 240 M152 196 Q148 214 150 240', '#FFF0B3', 2, 'opacity=".8"');
+    default: return P(TB, f) + sleeves + neck(d);
+  }
+}
+
+/* ---------- Compagnons (livres) ---------- */
+const PETS = [['aucun', 'Sans'], ['crayon', "Crayon à l'oreille"], ['sac', 'Sac à dos'], ['ampoule', 'Idée lumineuse'], ['elephant', "Éléphant porte-bonheur"]];
+function petIn(t, c) {
+  if (t === 'crayon') return `<g transform="rotate(-32 168 92)">` + R(150, 87, 36, 9, 2, '#F6B828') + P('M186 87 l11 4.5 l-11 4.5Z', '#F1D3A8') + P('M193 90 l4 1.5 l-4 1.5Z', '#2A2F3A') + R(144, 87, 7, 9, 2, '#E0457B') + '</g>';
+  if (t === 'sac') return S('M84 174 Q74 200 78 246 M156 174 Q166 200 162 246', sh(c, .5), 11) + S('M84 174 Q74 200 78 246 M156 174 Q166 200 162 246', mix(c, '#ffffff', .25), 1.6, 'stroke-dasharray="4 4"') + R(70, 212, 14, 8, 2, '#C9D2DC') + R(156, 212, 14, 8, 2, '#C9D2DC');
+  return '';
+}
+function petOut(t) {
+  if (t === 'ampoule') return `<g transform="translate(196 44)">` + C(0, 0, 25, '#FFE28A', 'opacity=".35"') + P('M-13 -3 a13 13 0 1 1 26 0 q0 7 -6 11 v5 h-14 v-5 q-6 -4 -6 -11Z', '#FFD33D') + R(-7, 14, 14, 8, 3, '#8D99A8') + S('M-4 0 L-1 8 M4 0 L1 8', '#C98A0C', 1.8) + S('M0 -24 V-30 M-21 -13 L-26 -17 M21 -13 L26 -17', '#F6B828', 3) + '</g>';
+  if (t === 'elephant') return `<g transform="translate(194 196)">` + C(0, 0, 33, '#ffffff') + C(0, 0, 30, '#0E9A5D') + O(-17, -5, 12, 15, '#8FA0B5') + O(17, -5, 12, 15, '#8FA0B5') + O(-17, -5, 7, 10, '#F2A9A0') + O(17, -5, 7, 10, '#F2A9A0') + O(0, -4, 15, 16, '#A9B8CA') + P('M-6 4 Q-6 20 4 24 Q12 25 12 18 Q8 20 6 15 L6 4Z', '#A9B8CA') + S('M-3 10 h7 M-2 15 h7', '#8496AC', 1.3) + C(-7, -6, 2.6, '#1E222B') + C(7, -6, 2.6, '#1E222B') + P('M-9 6 q-5 5 -8 4 q3 -2 3 -7Z M9 6 q5 5 8 4 q-3 -2 -3 -7Z', '#ffffff') + '</g>';
+  return '';
+}
+
+/* ---------- Fonds et cadres ---------- */
+const BGS = [['uni', 'Uni'], ['ciel', 'Ciel'], ['classe', 'Salle de classe'], ['plage', 'Plage'], ['biblio', 'Bibliothèque'], ['stade', 'Stade'], ['pagne', 'Pagne'], ['drapeau', "Côte d'Ivoire"], ['labo', 'Laboratoire'], ['couchant', 'Coucher de soleil'], ['abidjan', 'Abidjan la nuit'], ['espace', 'Espace'], ['or', 'Rayons dorés']];
+function bg(t, u, c) {
+  const F = (q) => `<rect width="240" height="240" fill="${q}"/>`;
+  const G = (id, ...st) => `<linearGradient id="${u}${id}" x1="0" y1="0" x2="0" y2="1">${st.map(([o, q]) => `<stop offset="${o}" stop-color="${q}"/>`).join('')}</linearGradient><rect width="240" height="240" fill="url(#${u}${id})"/>`;
+  const cloud = (x, y, k) => `<g fill="#fff" opacity=".9">` + O(x, y, 20 * k, 8 * k, '#fff') + O(x - 9 * k, y - 5 * k, 9 * k, 8 * k, '#fff') + O(x + 6 * k, y - 7 * k, 11 * k, 10 * k, '#fff') + '</g>';
+  switch (t) {
+    case 'ciel': return G('x', [0, '#6FC3F5'], [1, '#DDF3FE']) + cloud(52, 66, 1) + cloud(192, 48, .9) + cloud(204, 132, .8) + cloud(34, 142, .7);
+    case 'classe': return F('#F0DFC6') + R(16, 26, 208, 118, 6, '#2E6A4C', 'stroke="#9A6532" stroke-width="7"') + `<g fill="#EAF4EC" font-family="Arial,sans-serif" font-size="15" opacity=".95"><text x="38" y="64">x²=4</text><text x="168" y="64">y=ax</text><text x="24" y="98">sin x</text><text x="182" y="98">H₂O</text><text x="22" y="130">f'(x)</text><text x="184" y="130">BAC</text></g>` + R(16, 150, 208, 6, 0, '#9A6532');
+    case 'plage': return G('x', [0, '#7FD0F7'], [.55, '#CFEFFD'], [.56, '#2BA6C9'], [.74, '#5CCBD8'], [.75, '#F3DDA6'], [1, '#E9C985']) + C(176, 54, 16, '#FFE070') + S('M44 190 Q50 130 40 84', '#8A5A2E', 9) + [[-60], [-20], [20], [60], [150], [200]].map(([a]) => `<path d="M40 84 q24 -18 44 4 q-24 -4 -44 -4Z" fill="#1F8A55" transform="rotate(${a - 20} 40 84)"/>`).join('');
+    case 'biblio': return F('#6B4326') + [30, 82, 134, 186].map((y) => R(0, y + 40, 240, 7, 0, '#4B2C17') + Array.from({ length: 17 }, (_, i) => { const w = 10 + (i * 7 + y) % 5, h = 27 + (i * 11 + y) % 12; return R(4 + i * 14, y + 40 - h, w, h, 1.5, ['#D8342F', '#F6B828', '#2F7DE1', '#23A06A', '#8B5CF6', '#F07F22', '#EDE3D2'][(i * 3 + y) % 7]); }).join('')).join('');
+    case 'stade': return G('x', [0, '#9ED8F7'], [.44, '#E2F4FD'], [.45, '#4CB266'], [1, '#2F8F4C']) + R(0, 78, 240, 32, 0, '#7F8CA3') + Array.from({ length: 60 }, (_, i) => C(4 + (i % 20) * 12.2, 84 + Math.floor(i / 20) * 9, 3.4, ['#F47B14', '#ffffff', '#0E9A5D'][(i * 7) % 3])).join('') + [0, 48, 96, 144, 192].map((x) => R(x, 110, 24, 130, 0, '#58C074', 'opacity=".5"')).join('') + S('M0 170 H240', '#ffffff', 3, 'opacity=".8"');
+    case 'pagne': return wax(u + 'z', '#0E7C5A', '#F6B828', 'z') + `<rect width="240" height="240" fill="url(#${u}zz)"/>`;
+    case 'drapeau': return R(0, 0, 80, 240, 0, '#F47B14') + R(80, 0, 80, 240, 0, '#ffffff') + R(160, 0, 80, 240, 0, '#0E9A5D');
+    case 'labo': return F('#D6EEF5') + R(0, 176, 240, 64, 0, '#8FB9C8') + [[46, '#E0457B'], [194, '#23A06A']].map(([x, q]) => P(`M${x - 7} 104 h14 v26 l20 40 q3 8 -6 8 h-42 q-9 0 -6 -8 l20 -40Z`, '#F4FBFE', 'stroke="#7FA9B8" stroke-width="3"') + P(`M${x - 17} 152 h34 l10 20 q1 3 -3 3 h-48 q-4 0 -3 -3Z`, q) + C(x - 5, 142, 4, q, 'opacity=".7"') + C(x + 5, 130, 3, q, 'opacity=".5"')).join('');
+    case 'couchant': return G('x', [0, '#5B3A8C'], [.4, '#E8607A'], [.7, '#FBA55B'], [1, '#FFD77A']) + C(120, 132, 78, '#FFE59A', 'opacity=".55"') + P('M0 196 Q60 178 120 192 T240 188 V240 H0Z', '#5A2F5E', 'opacity=".8"');
+    case 'abidjan': return G('x', [0, '#0C1838'], [1, '#2B4A86']) + [[30, 40], [64, 24], [178, 28], [212, 52], [16, 84], [224, 96], [96, 16]].map(([x, y]) => C(x, y, 2, '#ffffff')).join('') + C(180, 52, 13, '#FFF0B8') + [[0, 116, 30], [28, 92, 26], [52, 128, 22], [164, 122, 22], [184, 86, 28], [210, 110, 32]].map(([x, y, w]) => R(x, y, w, 100, 2, '#14264F') + Array.from({ length: 12 }, (_, i) => R(x + 5 + (i % 3) * (w - 8) / 3, y + 9 + Math.floor(i / 3) * 15, 4, 6, 1, (i * 5 + x) % 3 ? '#FFD66B' : '#3C5A96')).join('')).join('') + R(0, 198, 240, 42, 0, '#1C3E78') + S('M10 210 H60 M80 220 H150 M170 212 H230', '#6FA2E6', 2.4, 'opacity=".7"');
+    case 'espace': return `<radialGradient id="${u}x" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#4B2A86"/><stop offset="1" stop-color="#0D0B2B"/></radialGradient><rect width="240" height="240" fill="url(#${u}x)"/>` + Array.from({ length: 34 }, (_, i) => C((i * 73) % 236 + 2, (i * 47) % 200 + 4, i % 4 ? 1.4 : 2.4, '#ffffff', `opacity="${i % 3 ? .7 : 1}"`)).join('') + C(188, 72, 18, '#F2A65A') + `<ellipse cx="188" cy="72" rx="30" ry="7" fill="none" stroke="#FFE0B0" stroke-width="4" transform="rotate(-20 188 72)"/>` + C(50, 72, 11, '#7FD0E8') + C(46, 69, 3, '#5AAFC9');
+    case 'or': return `<radialGradient id="${u}x" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#FFF6CF"/><stop offset="1" stop-color="#E9A825"/></radialGradient><rect width="240" height="240" fill="url(#${u}x)"/>` + Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, q = a + .22; return P(`M120 106 L${(120 + 180 * Math.cos(a)).toFixed(1)} ${(106 + 180 * Math.sin(a)).toFixed(1)} L${(120 + 180 * Math.cos(q)).toFixed(1)} ${(106 + 180 * Math.sin(q)).toFixed(1)}Z`, '#ffffff', 'opacity=".34"'); }).join('');
+    default: return F(mix(c, '#ffffff', .78));
+  }
+}
+const FRAMES = [['#E3D8CC', '#CDBFB0'], ['#BFE6CF', '#6CC596'], ['#BFDcFA', '#5AA0EE'], ['#E7B48C', '#B8703F'], ['#D9A066', '#9A5F2A'], ['#EEF2F7', '#98A6B7'], ['#FFE794', '#D99A12'], ['#FFC2D6', '#DD4E86'], ['#B9F5E4', '#12A88C'], ['#FFE794', '#D8342F']];
+
+/* ---------- Assemblage ---------- */
+let uid = 0;
+const ZO = '<g transform="matrix(.92 0 0 .92 9.6 4)">', ZC = '</g>';
+function avatar(o) {
+  o = Object.assign({ sex: 'g', skin: 5, hair: null, hc: HAIR_COLORS[0][1], c: COLORS[0][1], ac: null, glasses: 'aucune', gc: GLASS_COLORS[0][1], hat: 'aucun', phones: 'aucun', jewel: 'aucun', outfit: 'tshirt', pet: 'aucun', bg: 'uni', lv: 0, mood: 'ok', size: 120 }, o);
+  const u = 'v' + (++uid), sk = SKINS[o.skin], lip = LIPS[o.skin], girl = o.sex === 'f', ac = o.ac || o.c, fr = FRAMES[o.lv], sad = o.mood === 'tired';
+  const hair = o.hair || HAIRS[o.sex][0][0], cov = COVER[o.hat], hp = (cov ? underHat : hairParts)(hair, o.hc, `url(#${u}h)`), g = [];
+  const dk = o.skin >= 6, line = sh(sk, dk ? .6 : .72), brow = dk ? '#120A07' : mix(o.hc, '#2A1A12', .5);
+  g.push(`<defs><radialGradient id="${u}s" cx="42%" cy="34%" r="74%"><stop offset="0" stop-color="${mix(sk, '#ffffff', dk ? .13 : .18)}"/><stop offset=".62" stop-color="${sk}"/><stop offset="1" stop-color="${sh(sk, .86)}"/></radialGradient>
+<radialGradient id="${u}h" gradientUnits="userSpaceOnUse" cx="100" cy="46" r="120"><stop offset="0" stop-color="${mix(o.hc, '#ffffff', .2)}"/><stop offset=".5" stop-color="${o.hc}"/><stop offset="1" stop-color="${sh(o.hc, .72)}"/></radialGradient>
+<radialGradient id="${u}t" cx="45%" cy="12%" r="95%"><stop offset="0" stop-color="${mix(o.c, '#ffffff', .16)}"/><stop offset="1" stop-color="${sh(o.c, .82)}"/></radialGradient>
+<radialGradient id="${u}k" cx="40%" cy="20%" r="95%"><stop offset="0" stop-color="${mix(ac, '#ffffff', .2)}"/><stop offset="1" stop-color="${sh(ac, .84)}"/></radialGradient>
+<linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(o.gc === '#F4F6FA' ? '#2A3550' : o.gc, .45)}"/><stop offset="1" stop-color="${mix(o.gc === '#F4F6FA' ? '#5A6FA0' : o.gc, '#1A2030', .35)}" stop-opacity=".88"/></linearGradient>
+<linearGradient id="${u}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEFA8"/><stop offset=".5" stop-color="#F2B824"/><stop offset="1" stop-color="#B8790B"/></linearGradient>
+<linearGradient id="${u}f" x1="0" y1="0" x2="1" y2="1">${o.lv === 9 ? ['#F6B828', '#F47B14', '#E0457B', '#8B5CF6', '#2F7DE1', '#23A06A', '#F6B828'].map((q, i) => `<stop offset="${(i / 6).toFixed(2)}" stop-color="${q}"/>`).join('') : `<stop offset="0" stop-color="${fr[0]}"/><stop offset=".5" stop-color="${fr[1]}"/><stop offset="1" stop-color="${fr[0]}"/>`}</linearGradient>
+${wax(u, o.outfit === 'wax' ? o.c : ac, mix(o.outfit === 'wax' ? o.c : ac, '#F6B828', .85), 'w')}
+<clipPath id="${u}c"><circle cx="120" cy="120" r="103"/></clipPath><clipPath id="${u}b"><path d="${TB}"/></clipPath>${cov ? `<clipPath id="${u}y"><rect x="0" y="${cov - 6}" width="240" height="240"/></clipPath>` : ''}</defs>`);
+  const hc = (s) => s ? (cov ? `<g clip-path="url(#${u}y)">${s}</g>` : s) : '';
+  if (o.lv >= 6 && !sad) g.push(`<circle cx="120" cy="120" r="118" fill="${fr[1]}" opacity=".28" class="ava-aura"/>`);
+  g.push(C(120, 120, 111, `url(#${u}f)`) + `<g clip-path="url(#${u}c)">` + bg(o.bg, u, o.c) + ZO);
+  g.push(hc(hp.back));
+  // cou, tenue
+  g.push(P('M101 136 L139 136 L143 170 Q120 196 97 170Z', sh(sk, .86)) + O(120, 152, 21, 9, sh(sk, .62), 'opacity=".45"') + outfit(o.outfit, o.c, o.sex, u));
+  if (['basket', 'wax', 'kita'].includes(o.outfit)) g.push(P('M102 140 L138 140 L141 172 Q120 184 99 172Z', sh(sk, .9)) + O(120, 153, 20, 8, sh(sk, .62), 'opacity=".4"'));
+  g.push(petIn(o.pet === 'sac' ? 'sac' : '', o.c) + hc(hp.mid));
+  const neckJ = ['collier', 'coeur', 'parure', 'bois', 'argent', 'plaque', 'noeud', 'echarpe', 'cravate', 'medaille', 'or'].includes(o.jewel);
+  if (neckJ && o.jewel !== 'parure') g.push(jewel(o.jewel, ac));
+  // oreilles, tête
+  g.push(O(76, 108, 9, 12.5, sh(sk, .93)) + O(164, 108, 9, 12.5, sh(sk, .93)) + S('M73 104 q5 3 3 10 M167 104 q-5 3 -3 10', line, 1.8, 'opacity=".6"'));
+  g.push(P(girl ? 'M76 98 C76 64 96 50 120 50 C144 50 164 64 164 98 C164 128 146 155 120 156 C94 155 76 128 76 98Z' : 'M76 97 C75 63 96 50 120 50 C144 50 165 63 164 97 C165 126 151 154 129 156.500 L111 156.500 C89 154 75 126 76 97Z', `url(#${u}s)`));
+  // visage
+  g.push(O(91, 126, 8.5, 5, '#F0705A', `opacity="${dk ? .22 : .26}"`) + O(149, 126, 8.5, 5, '#F0705A', `opacity="${dk ? .22 : .26}"`));
+  g.push(P('M114.500 122 Q120 128 125.500 122 Q124 118 120 118 Q116 118 114.500 122Z', line, 'opacity=".75"') + S('M120 109 V115', mix(sk, '#ffffff', .3), 2, 'opacity=".45"'));
+  const eye = (x, m) => { const s = m ? -1 : 1; return O(x, 107, 7.6, 8, '#ffffff') + C(x, 107.6, 5.4, '#2B170D') + C(x + 1.8, 105.4, 1.9, '#ffffff') + C(x - 1.6, 110, .9, '#ffffff', 'opacity=".7"')
+    + S(`M${x - 8.4} 104.500 Q${x} 95.500 ${x + 8.4} 104.500`, '#1A0F0A', girl ? 2.6 : 2) + (girl ? S(`M${x - s * 8.2} 103.600 l${-s * 4} -3.400 M${x - s * 6} 100.800 l${-s * 3} -3.600`, '#1A0F0A', 1.9) : ''); };
+  if (o.mood === 'happy') g.push(S('M92 108 q9 -11 18 0 M130 108 q9 -11 18 0', '#1A0F0A', 3.4));
+  else if (sad) g.push(S('M92 106 q9 6 18 0 M130 106 q9 6 18 0', '#1A0F0A', 3.2));
+  else g.push(`<g class="ava-eyes">${eye(101, 0)}${o.mood === 'wink' ? '' : eye(139, 1)}</g>` + (o.mood === 'wink' ? S('M130 108 q9 -9 18 0', '#1A0F0A', 3.4) : ''));
+  g.push(girl ? S('M91 91 Q99 85.500 109 89 M131 89 Q141 85.500 149 91', brow, 2.7) : S('M90 91 Q98 85 110 88.500 M130 88.500 Q142 85 150 91', brow, 4.2));
+  if (sad) g.push(S('M109 141 q11 -6 22 0', lip, 4) + S('M109 141 q11 -6 22 0', sh(lip, .45), 1.4));
+  else { const w = o.mood === 'happy' ? 16 : 13.500, h = o.mood === 'happy' ? 17 : 12;
+    g.push(P(`M${120 - w} 134 Q120 ${134 + 3} ${120 + w} 134 Q${120 + w * .62} ${134 + h} 120 ${134 + h} Q${120 - w * .62} ${134 + h} ${120 - w} 134Z`, '#6E1C1C', `stroke="${lip}" stroke-width="${girl ? 3.6 : 2.8}" stroke-linejoin="round"`)
+      + P(`M${120 - w + 3} 135.200 Q120 138 ${120 + w - 3} 135.200 Q${120 + w * .6} ${134 + h * .52} 120 ${134 + h * .52} Q${120 - w * .6} ${134 + h * .52} ${120 - w + 3} 135.200Z`, '#ffffff')); }
+  g.push(hc(hp.front));
+  g.push(glasses(o.glasses, o.gc, u));
+  if (o.hat !== 'aucun') g.push(hat(o.hat, ac, o.sex, u));
+  if (o.jewel && (!neckJ || o.jewel === 'parure')) g.push(jewel(o.jewel, ac));
+  g.push(headphones(o.phones, ac) + petIn(o.pet === 'crayon' ? 'crayon' : '', o.c) + ZC + '</g>');
+  g.push(ZO + hatOut(o.hat, ac) + ZC + petOut(o.pet));
+  if (o.lv >= 9 && !sad) g.push(`<g class="ava-sparks">` + star(26, 52, 11, '#ffffff') + star(214, 160, 9, '#ffffff') + star(38, 196, 8, '#ffffff') + star(26, 52, 7, '#F6B828') + star(214, 160, 6, '#F6B828') + star(38, 196, 5, '#F6B828') + '</g>');
+  if (sad) g.push(`<text x="184" y="44" font-size="24" fill="#9fb3c8" font-family="sans-serif" font-weight="700">z z</text>`);
+  return `<svg viewBox="0 0 240 240" width="${o.size}" height="${o.size}" class="ava-svg${sad ? ' tired' : ''}" ${o.locked ? 'style="filter:grayscale(1) brightness(.6)"' : ''}>${g.join('')}</svg>`;
+}
+const api = { avatar, SKINS, LIPS, HAIR_COLORS, COLORS, GLASS_COLORS, HAIRS, GLASSES, HATS, HEADPHONES, JEWELS, OUTFITS, PETS, BGS, FRAMES };
+root.LUBAva = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ---------- Parcours : niveaux (XP) -> tenues et fonds ; trophées -> accessoires ---------- */
+const AV = window.LUBAva;
 const AVA_LEVELS = [
-  // Réglé pour qu'un élève régulier (≈ 30 min/jour) devienne « Légende » juste avant le Bac (≈ 5-6 mois).
-  { xp: 0, name: 'Novice' }, { xp: 500, name: 'Apprenti' }, { xp: 1500, name: 'Étudiant' },
-  { xp: 3200, name: 'Guerrier' }, { xp: 5800, name: 'Champion' }, { xp: 9200, name: 'Maître' },
-  { xp: 13500, name: 'Légende du BAC' },
+  // Réglé pour qu'un élève régulier (≈ 30 min/jour, vidéos et mode focus) devienne « Légende » en 5 à 6 mois.
+  { xp: 0, name: 'Novice', o: ['tshirt', 'rayures', 'polo', 'uniforme'], b: ['uni'] },
+  { xp: 250, name: 'Curieux', o: ['basket'], b: ['ciel'] },
+  { xp: 700, name: 'Apprenti', o: ['hoodie'], b: ['classe'] },
+  { xp: 1500, name: 'Étudiant', o: ['carreaux', 'survet'], b: ['plage'] },
+  { xp: 2600, name: 'Bosseur', o: ['jean'], b: ['biblio'] },
+  { xp: 4000, name: 'Guerrier', o: ['teddy', 'supporter'], b: ['stade', 'drapeau'] },
+  { xp: 5800, name: 'Champion', o: ['wax', 'labo'], b: ['pagne', 'labo'] },
+  { xp: 8000, name: 'Expert', o: ['costume', 'kita'], b: ['couchant'] },
+  { xp: 10600, name: 'Maître', o: ['toge', 'cape'], b: ['abidjan'] },
+  { xp: 13500, name: 'Légende du BAC', o: ['armure'], b: ['espace', 'or'] },
 ];
-const AVA_COLORS = ['#23a06a', '#2f7de1', '#e8792b', '#8b5cf6', '#e0457b', '#14b8c4'];
+const AVA_TIERS = ['Bronze', 'Argent', 'Or', 'Diamant'];
+const AVA_FAMILIES = [
+  { id: 'read', n: 'Lecture', w: 'Lis pour gagner des lunettes', u: (n) => (n < 60 ? n + ' min' : Math.floor(n / 60) + ' h'), at: [60, 600, 1800, 4800], d: ['1 h de lecture', '10 h de lecture', '30 h de lecture', '80 h de lecture'],
+    r: [{ glasses: ['papillon', 'hexagone'] }, { glasses: ['demi', 'aviateur'] }, { glasses: ['solrondes', 'solcarrees'] }, { glasses: ['solaviateur', 'soldegrade'] }] },
+  { id: 'streak', n: 'Régularité', w: 'Révise chaque jour pour gagner des chapeaux', u: (n) => n + ' j', at: [3, 7, 30, 60], d: ["3 jours d'affilée", "7 jours d'affilée", "30 jours d'affilée", "60 jours d'affilée"],
+    r: [{ hat: ['casquette', 'envers'] }, { hat: ['bandeau', 'bob'] }, { hat: ['noue', 'paille'] }, { hat: ['laurier'] }] },
+  { id: 'vid', n: 'Vidéos', w: 'Ouvre les vidéos des QR codes pour gagner des casques', u: (n) => n, at: [1, 10, 30, 75], d: ['1 vidéo ouverte', '10 vidéos ouvertes', '30 vidéos ouvertes', '75 vidéos ouvertes'],
+    r: [{ phones: ['ecouteurs'] }, { phones: ['audio'] }, { phones: ['gamer'] }, { phones: ['dore'] }] },
+  { id: 'focus', n: 'Concentration', w: { f: 'Termine des sessions Focus pour gagner des bijoux', g: 'Termine des sessions Focus pour gagner du style' }, u: (n) => n, at: [1, 10, 30, 75], d: ['1 session Focus', '10 sessions Focus', '30 sessions Focus', '75 sessions Focus'],
+    r: [{ f: ['puces', 'creoles'], g: ['bois', 'argent'] }, { f: ['gouttes', 'etoiles'], g: ['plaque', 'noeud'] }, { f: ['collier', 'coeur'], g: ['echarpe', 'cravate'] }, { f: ['waxb', 'parure'], g: ['medaille', 'or'] }] },
+  { id: 'book', n: 'Livres', w: 'Avance dans tes livres pour gagner des objets', u: (n) => n, at: [1, 1, 2, 3], d: ['Ouvrir un livre', 'Terminer 1 livre', 'Terminer 2 livres', 'Terminer 3 livres'],
+    r: [{ pet: ['crayon'] }, { pet: ['sac'] }, { pet: ['ampoule'] }, { pet: ['elephant'] }] },
+];
+const AVA_DARES = [
+  { id: 'hibou', n: 'Hibou', d: 'Réviser après 20 h', r: { hat: ['bonnet'] } }, { id: 'levetot', n: 'Lève-tôt', d: 'Réviser avant 7 h', r: { glasses: ['sport'] } },
+  { id: 'weekend', n: 'Week-end studieux', d: 'Réviser samedi et dimanche', r: { hat: ['beret'] } }, { id: 'retour', n: 'Retour en force', d: 'Revenir après 3 jours de pause', r: { glasses: ['coeur'] } },
+  { id: 'parfaite', n: 'Semaine parfaite', d: '30 min par jour pendant 7 jours', r: { glasses: ['etoile'] } }, { id: 'diplome', n: 'Diplômé', d: 'Atteindre le niveau 9', r: { hat: ['toque'] } },
+  { id: 'roi', n: { f: 'Reine du BAC', g: 'Roi du BAC' }, d: 'Atteindre le niveau 10', r: { hat: ['couronne'] } },
+];
+// Liste à plat des 27 trophées + table « objet -> comment l'obtenir »
+const AVA_TROPHIES = [...AVA_FAMILIES.flatMap((f) => f.at.map((_, i) => ({ id: f.id + (i + 1), fam: f, t: i, n: f.n + ' · ' + AVA_TIERS[i], d: f.d[i], r: f.r[i] }))), ...AVA_DARES];
+const AVA_LISTS = { glasses: AV.GLASSES, hat: AV.HATS, phones: AV.HEADPHONES, f: AV.JEWELS.f, g: AV.JEWELS.g, pet: AV.PETS, outfit: AV.OUTFITS, bg: AV.BGS };
+const AVA_HOW = {};
+AVA_LEVELS.forEach((l, i) => { l.o.forEach((x) => { AVA_HOW['outfit:' + x] = { lv: i }; }); l.b.forEach((x) => { AVA_HOW['bg:' + x] = { lv: i }; }); });
+AVA_TROPHIES.forEach((t) => Object.keys(t.r).forEach((k) => t.r[k].forEach((x) => { AVA_HOW[k + ':' + x] = { tr: t.id }; })));
+const AVA_COLORS = AV.COLORS.map((c) => c[1]);
+
+const avaTxt = (v, s) => (typeof v === 'string' ? v : v[s || avaSex()]);
+function avaSex() { return (ava.look && ava.look.sex) || 'g'; }
+function avaItemName(kind, id) { const it = AVA_LISTS[kind].find((x) => x[0] === id); const n = it ? avaTxt(it[1]) : id; return kind === 'glasses' ? 'Lunettes ' + n.replace('Soleil ', 'de soleil ').toLowerCase() : n; }
+
+/* ---------- Données de l'élève ---------- */
+const AVA_NEW_LOOK = () => ({ v: 2, sex: null, skin: 5, hair: { f: 'puffs', g: 'court' }, hc: AV.HAIR_COLORS[0][1], glasses: 'aucune', gc: AV.GLASS_COLORS[0][1], hat: 'aucun', phones: 'aucun', ac: '#2F7DE1', jewel: { f: 'aucun', g: 'aucun' }, outfit: 'tshirt', pet: 'aucun', bg: 'uni' });
 function avaLoad() {
   let s; try { s = JSON.parse(localStorage.getItem(AVA_KEY) || 'null'); } catch (e) {}
-  if (s && s.look && s.look.hair === 'foulard') s.look.hair = 'casque';
-  if (s && !s.look) s.look = { skin: '#C68A5A', hair: 'court', hairColor: '#1E1712', glasses: false };
-  return s || { look: { skin: '#C68A5A', hair: 'court', hairColor: '#1E1712', glasses: false }, xp: 0, name: '', color: AVA_COLORS[0], last: null, today: null, todayXp: 0, seen: [], energy: 100, lost: 0 };
+  if (!s) return { look: AVA_NEW_LOOK(), xp: 0, best: 0, name: '', color: '#23A06A', last: null, today: null, todayXp: 0, seen: [], energy: 100, lost: 0, trophies: {}, fresh: [] };
+  if (!s.look || s.look.v !== 2) { s.look = AVA_NEW_LOOK(); s.trophies = {}; s.color = '#23A06A'; s.lvSeen = avaLevel(s.xp || 0); s.quiet = 1; } // sauvegarde de la version test
+  s.trophies = s.trophies || {}; s.fresh = s.fresh || []; s.best = Math.max(s.best || 0, s.xp || 0);
+  return s;
 }
 function avaSave(s) { try { localStorage.setItem(AVA_KEY, JSON.stringify(s)); } catch (e) {} }
 function avaLevel(xp) { let i = 0; AVA_LEVELS.forEach((l, k) => { if (xp >= l.xp) i = k; }); return i; }
 let ava = avaLoad();
+// Un objet débloqué le reste, même si l'avatar redescend de niveau.
+function avaHas(kind, id) {
+  const h = AVA_HOW[kind + ':' + id];
+  if (!h) return true;
+  return h.lv !== undefined ? avaLevel(Math.max(ava.best || 0, ava.xp)) >= h.lv : !!ava.trophies[h.tr];
+}
+function avaHowTxt(kind, id) {
+  const h = AVA_HOW[kind + ':' + id]; if (!h) return '';
+  return h.lv !== undefined ? 'Niveau ' + (h.lv + 1) : AVA_TROPHIES.find((t) => t.id === h.tr).d;
+}
+
 
 // Au démarrage : on applique la perte pour les jours sautés.
 (function avaDecay() {
@@ -2821,6 +3219,7 @@ let ava = avaLoad();
       if (missed < 3) ava.xp = Math.max(ava.xp, AVA_LEVELS[avaLevel(before)].xp);
       ava.energy = Math.max(10, 100 - missed * 25);
       ava.lost = before - ava.xp;
+      if (missed >= 3) ava.away = 1;
       ava.lastDecay = ava.decayShown === today ? ava.lastDecay : { lost: ava.lost, missed, down: avaLevel(ava.xp) < avaLevel(before) };
     }
   }
@@ -2835,16 +3234,21 @@ function gainXP(n, key, quiet) {
   const lv0 = avaLevel(ava.xp);
   if (ava.last !== today) { n += 10; ava.energy = 100; }
   ava.last = today;
-  ava.xp += n; ava.todayXp += n;
+  ava.xp += n; ava.todayXp += n; ava.best = Math.max(ava.best || 0, ava.xp);
   avaSave(ava);
   renderAvatar();
   if (!quiet) { avaFloat('+' + n + ' XP'); sfx('xp'); }
   const lv1 = avaLevel(ava.xp);
-  if (lv1 > lv0) { avaLevelUp(lv1); if (lv1 >= 3) avaTrophy('lvl4'); if (lv1 >= 6) avaTrophy('lvl7'); }
+  if (lv1 > lv0) avaLevelUp(lv1);
+  avaCheck();
 }
 let avaDwell = null;
+/* Livre terminé : dernière page atteinte, après 30 min de lecture dans ce livre. */
 function avaPageSeen(doc, num) {
-  if (num === doc.numPages && doc.numPages > 5) avaTrophy('book_end');
+  if (num !== doc.numPages || doc.numPages <= 5) return;
+  const k = doc.key || doc.name; ava.ended = ava.ended || {};
+  if (ava.ended[k] || ((ava.bookMin || {})[k] || 0) < 30) return;
+  ava.ended[k] = dayStr(new Date()); avaSave(ava); avaCheck();
 }
 /* XP au temps de lecture RÉEL : livre affiché, écran allumé, et l'élève
    a touché ou fait défiler l'écran dans les 90 dernières secondes. */
@@ -2864,126 +3268,137 @@ setInterval(() => {
     const ks = Object.keys(ava.dayMin).sort(); if (ks.length > 400) delete ava.dayMin[ks[0]];
     avaSave(ava); if (typeof renderWeek === 'function') renderWeek();
     gainXP(2, null, true);
-    if (ava.readMin >= 60) avaTrophy('read60');
-    if (ava.readMin >= 600) avaTrophy('read600');
-    if (new Date().getHours() >= 20) avaTrophy('night');
+    const bd = docs.find((x) => x.id === activeDocId), hh = new Date().getHours();
+    if (bd) { const bk = bd.key || bd.name; ava.bookMin = ava.bookMin || {}; ava.bookMin[bk] = (ava.bookMin[bk] || 0) + 1; avaPageSeen(bd, bd.currentPage); }
+    if (hh >= 20) avaDone('hibou');
+    if (hh >= 4 && hh < 7) avaDone('levetot');
+    if (ava.away) { ava.away = 0; avaDone('retour'); }
+    avaCheck();
   }
 }, 15000);
 
-/* Dessin de l'avatar : un portrait style « pâte à modeler » (doux, arrondi).
-   L'élève choisit peau, cheveux, couleur du haut et lunettes ;
-   chaque niveau ajoute un élément (cadre, médaille, casque, toge, aura…). */
-const AVA_SKINS = ['#F2C9A0', '#E0A877', '#C68A5A', '#9C6338', '#6E4223'];
-const AVA_HAIRS = ['court', 'long', 'afro', 'chignon', 'tresses', 'ras', 'locks', 'perles', 'casque', 'couettes', 'casquette', 'bonnet'];
-// Fonds : débloqués par niveau. Accessoires : débloqués par trophée.
-const AVA_BGS = [
-  { id: 'uni', n: 'Uni', lv: 0 }, { id: 'ciel', n: 'Ciel', lv: 1 }, { id: 'classe', n: 'Classe', lv: 2 },
-  { id: 'ci', n: 'Drapeau CI', lv: 3 }, { id: 'coucher', n: 'Coucher', lv: 4 }, { id: 'etoiles', n: 'Étoiles', lv: 5 }, { id: 'or', n: 'Or', lv: 6 },
-];
-const AVA_ACCS = [
-  { id: 'aucun', n: 'Aucun', tr: null }, { id: 'boucles', n: 'Boucles', tr: 'first_video' }, { id: 'soleil', n: 'Lunettes soleil', tr: 'streak7' },
-  { id: 'casque', n: 'Casque doré', tr: 'vid10' }, { id: 'chaine', n: 'Chaîne dorée', tr: 'read600' }, { id: 'couronne', n: 'Couronne', tr: 'lvl7' },
-];
-const AVA_HAIR_COLORS = ['#1E1712', '#4A2C1A', '#8A4B22', '#C2622D'];
-const AVA_FRAMES = ['#E9DDD2', '#E9DDD2', '#CD8B4E', '#B8C2CC', '#F4C542', '#F4C542', '#7FD8F2'];
-function shade(hex, k) {
-  const n = parseInt(hex.slice(1), 16);
-  const f = (v) => Math.max(0, Math.min(255, Math.round(v * k)));
-  return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map((v) => v.toString(16).padStart(2, '0')).join('');
+/* ---------- Dessin : relie les choix de l'élève au moteur LUBAva ---------- */
+function avaOpts(over) {
+  const l = ava.look, s = (over && over.sex) || avaSex();
+  return Object.assign({ sex: s, skin: l.skin, hair: l.hair[s], hc: l.hc, c: ava.color, ac: l.ac, glasses: l.glasses, gc: l.gc, hat: l.hat, phones: l.phones, jewel: l.jewel[s], outfit: l.outfit, pet: l.pet, bg: l.bg }, over);
 }
-let avaUid = 0;
-function avatarSVG(lv, color, mood, size, lookIn, locked) {
-  const look = Object.assign({ skin: AVA_SKINS[2], hair: 'court', hairColor: AVA_HAIR_COLORS[0], glasses: false }, lookIn || (typeof ava !== 'undefined' && ava.look) || {});
-  const sad = mood === 'tired';
-  const u = 'a' + (++avaUid);
-  const sk = look.skin, hc = look.hairColor, top = color;
-  const g = [];
-  g.push(`<defs>
-    <radialGradient id="${u}s" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="${shade(sk, 1.12)}"/><stop offset=".7" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk, .82)}"/></radialGradient>
-    <radialGradient id="${u}h" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="${shade(hc, 1.6)}"/><stop offset=".6" stop-color="${hc}"/><stop offset="1" stop-color="${shade(hc, .7)}"/></radialGradient>
-    <radialGradient id="${u}t" cx="45%" cy="20%" r="90%"><stop offset="0" stop-color="${shade(top, 1.18)}"/><stop offset="1" stop-color="${shade(top, .78)}"/></radialGradient>
-    <radialGradient id="${u}a" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="${AVA_FRAMES[lv]}" stop-opacity=".0"/><stop offset=".85" stop-color="${AVA_FRAMES[lv]}" stop-opacity=".55"/><stop offset="1" stop-color="${AVA_FRAMES[lv]}" stop-opacity="0"/></radialGradient>
-    <clipPath id="${u}c"><circle cx="60" cy="60" r="50"/></clipPath></defs>`);
-  if (lv >= 4 && !sad) g.push(`<circle cx="60" cy="60" r="60" fill="url(#${u}a)" class="ava-aura"/>`);
-  g.push(`<circle cx="60" cy="60" r="52" fill="${AVA_FRAMES[lv]}"/>`);
-  g.push(`<g clip-path="url(#${u}c)">`);
-  const bg = look.bg || 'uni';
-  if (bg === 'ciel') g.push(`<rect width="120" height="120" fill="#BFE3F7"/><ellipse cx="28" cy="30" rx="14" ry="6" fill="#fff" opacity=".8"/><ellipse cx="96" cy="22" rx="11" ry="5" fill="#fff" opacity=".8"/>`);
-  else if (bg === 'classe') g.push(`<rect width="120" height="120" fill="#E9D9C2"/><rect x="10" y="12" width="100" height="56" rx="3" fill="#2E5E43" stroke="#8B5A2B" stroke-width="3"/><text x="22" y="34" font-size="9" fill="#e8f0e8" font-family="sans-serif">x² + 2x = 0</text><text x="70" y="56" font-size="8" fill="#e8f0e8" font-family="sans-serif">BAC</text>`);
-  else if (bg === 'ci') g.push(`<rect width="40" height="120" fill="#F77F00"/><rect x="40" width="40" height="120" fill="#fff"/><rect x="80" width="40" height="120" fill="#009E60"/>`);
-  else if (bg === 'coucher') g.push(`<linearGradient id="${u}cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9A65A"/><stop offset=".6" stop-color="#F47A5A"/><stop offset="1" stop-color="#8E4A8C"/></linearGradient><rect width="120" height="120" fill="url(#${u}cs)"/><circle cx="60" cy="74" r="22" fill="#FFD36B" opacity=".7"/>`);
-  else if (bg === 'etoiles') g.push(`<rect width="120" height="120" fill="#132a4a"/>${[[18,20],[40,12],[92,18],[104,40],[14,52],[100,70],[24,84],[70,10]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')}<circle cx="96" cy="26" r="8" fill="#F6E7A8"/>`);
-  else if (bg === 'or') g.push(`<radialGradient id="${u}go" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#E0A92E"/></radialGradient><rect width="120" height="120" fill="url(#${u}go)"/>${Array.from({ length: 12 }, (_, i) => `<path d="M60 50 L${60 + 80 * Math.cos(i * Math.PI / 6)} ${50 + 80 * Math.sin(i * Math.PI / 6)} L${60 + 80 * Math.cos(i * Math.PI / 6 + .2)} ${50 + 80 * Math.sin(i * Math.PI / 6 + .2)}Z" fill="#fff" opacity=".18"/>`).join('')}`);
-  else g.push(`<rect width="120" height="120" fill="#F7E9DE"/>`);
-  // cheveux arrière
-  if (look.hair === 'long') g.push(`<path d="M30 52 Q28 24 60 20 Q92 24 90 52 L94 96 Q60 104 26 96Z" fill="url(#${u}h)"/>`);
-  if (look.hair === 'tresses') g.push(`<g fill="url(#${u}h)"><rect x="30" y="40" width="10" height="56" rx="5"/><rect x="80" y="40" width="10" height="56" rx="5"/><rect x="36" y="46" width="8" height="54" rx="4"/><rect x="76" y="46" width="8" height="54" rx="4"/></g>`);
-  if (look.hair === 'afro') g.push(`<g fill="url(#${u}h)">${[[60,26,20],[42,32,15],[78,32,15],[34,46,12],[86,46,12],[50,22,13],[70,22,13]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`);
-  if (look.hair === 'locks' || look.hair === 'perles') g.push(`<g fill="url(#${u}h)">${[30, 36, 42, 78, 84, 90].map((x, i) => `<rect x="${x - 3.5}" y="38" width="7" height="${50 + (i % 3) * 8}" rx="3.5"/>`).join('')}</g>`);
-  if (look.hair === 'perles') g.push(`<g>${[[30, 86], [36, 94], [42, 80], [78, 80], [84, 94], [90, 86]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${['#F4C542', '#E0457B', '#2f7de1'][i % 3]}"/>`).join('')}</g>`);
-  if (look.hair === 'couettes') g.push(`<g fill="url(#${u}h)"><circle cx="30" cy="36" r="12"/><circle cx="90" cy="36" r="12"/></g>`);
-  // haut + cou
-  const outfit = look.outfit || 'tshirt';
-  const toga = outfit === 'toge';
-  g.push(`<path d="M18 120 Q20 88 44 82 L76 82 Q100 88 102 120Z" fill="${toga ? '#1b2a3a' : `url(#${u}t)`}"/>`);
-  if (toga) g.push(`<path d="M44 82 L60 104 L76 82" fill="url(#${u}t)"/><path d="M52 82 L60 96 L68 82" fill="#fff"/>`);
-  else if (outfit === 'polo') g.push(`<path d="M48 82 L55 93 L60 85 L65 93 L72 82Z" fill="${shade(top, 1.2)}"/><circle cx="60" cy="97" r="1.6" fill="${shade(top, .6)}"/><circle cx="60" cy="104" r="1.6" fill="${shade(top, .6)}"/>`);
-  else if (outfit === 'hoodie') g.push(`<path d="M40 86 Q60 72 80 86 Q70 96 60 96 Q50 96 40 86Z" fill="${shade(top, .82)}"/><path d="M55 92 L54 108 M65 92 L66 108" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="54" cy="109" r="1.6" fill="#fff"/><circle cx="66" cy="109" r="1.6" fill="#fff"/>`);
-  else if (outfit === 'carreaux') g.push(`<clipPath id="${u}sh"><path d="M18 120 Q20 88 44 82 L76 82 Q100 88 102 120Z"/></clipPath><g clip-path="url(#${u}sh)" stroke="${shade(top, .62)}" stroke-width="1.6" opacity=".7">${[24,32,40,48,56,64,72,80,88,96].map((x) => `<path d="M${x} 80 V120"/>`).join('')}${[88,96,104,112].map((y) => `<path d="M16 ${y} H104"/>`).join('')}</g><path d="M48 82 L55 92 L60 85 L65 92 L72 82Z" fill="${shade(top, 1.15)}"/><path d="M60 86 V120" stroke="${shade(top, .6)}" stroke-width="1.4"/>`);
-  else if (outfit === 'jean') g.push(`<path d="M18 120 Q20 88 44 82 L76 82 Q100 88 102 120Z" fill="#3E6FA8"/><path d="M50 82 L53 120 L67 120 L70 82 Q60 90 50 82Z" fill="url(#${u}t)"/><path d="M50 82 L46 96 L53 104 M70 82 L74 96 L67 104" fill="none" stroke="#2C5486" stroke-width="2.2"/><rect x="30" y="100" width="11" height="8" rx="2" fill="none" stroke="#2C5486" stroke-width="1.6"/><rect x="79" y="100" width="11" height="8" rx="2" fill="none" stroke="#2C5486" stroke-width="1.6"/>`);
-  else if (outfit === 'maillot') g.push(`<path d="M18 120 Q20 88 44 82 L76 82 Q100 88 102 120Z" fill="#F77F00"/><clipPath id="${u}mk"><path d="M18 120 Q20 88 44 82 L76 82 Q100 88 102 120Z"/></clipPath><g clip-path="url(#${u}mk)"><rect x="10" y="98" width="100" height="6" fill="#fff"/><rect x="10" y="104" width="100" height="6" fill="#009E60"/></g><path d="M48 82 Q60 92 72 82" fill="none" stroke="#009E60" stroke-width="3.4"/><text x="60" y="118" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">BAC</text>`);
-  else g.push(`<path d="M48 82 Q60 92 72 82" fill="none" stroke="${shade(top, .7)}" stroke-width="3"/>`);
-  g.push(`<rect x="52" y="68" width="16" height="17" rx="7" fill="${shade(sk, .88)}"/>`);
-  // oreilles + tête
-  g.push(`<ellipse cx="38" cy="56" rx="5" ry="7" fill="${shade(sk, .92)}"/><ellipse cx="82" cy="56" rx="5" ry="7" fill="${shade(sk, .92)}"/>`);
-  g.push(`<ellipse cx="60" cy="52" rx="22" ry="24" fill="url(#${u}s)"/>`);
-  // cheveux devant
-  if (look.hair === 'court') g.push(`<path d="M37 50 Q36 26 60 26 Q86 26 83 50 Q80 38 66 36 Q52 40 40 40Z" fill="url(#${u}h)"/>`);
-  if (look.hair === 'long') g.push(`<path d="M37 54 Q36 26 60 26 Q84 26 83 54 Q78 36 60 36 Q44 36 37 54Z" fill="url(#${u}h)"/>`);
-  if (look.hair === 'afro') g.push(`<path d="M38 48 Q40 32 60 31 Q80 32 82 48 Q72 38 60 39 Q48 38 38 48Z" fill="url(#${u}h)"/>`);
-  if (look.hair === 'chignon') g.push(`<circle cx="60" cy="22" r="9" fill="url(#${u}h)"/><path d="M37 52 Q36 28 60 28 Q84 28 83 52 Q78 38 60 37 Q44 38 37 52Z" fill="url(#${u}h)"/>`);
-  if (look.hair === 'tresses') g.push(`<path d="M37 50 Q36 27 60 27 Q84 27 83 50 Q74 36 60 36 Q46 36 37 50Z" fill="url(#${u}h)"/><path d="M48 30 L48 38 M56 28 L56 37 M64 28 L64 37 M72 30 L72 38" stroke="${shade(hc, .6)}" stroke-width="1.4"/>`);
-  if (look.hair === 'locks' || look.hair === 'perles') g.push(`<path d="M37 50 Q36 26 60 26 Q84 26 83 50 Q76 36 60 35 Q44 36 37 50Z" fill="url(#${u}h)"/><path d="M46 30 Q44 40 42 44 M54 28 Q52 36 50 40 M66 28 Q68 36 70 40 M74 30 Q76 40 78 44" stroke="${shade(hc, .55)}" stroke-width="1.5" fill="none"/>`);
-  if (look.hair === 'couettes') g.push(`<path d="M37 50 Q36 27 60 27 Q84 27 83 50 Q74 36 60 36 Q46 36 37 50Z" fill="url(#${u}h)"/><rect x="36" y="36" width="5" height="4" rx="2" fill="#E0457B"/><rect x="79" y="36" width="5" height="4" rx="2" fill="#E0457B"/>`);
-  if (look.hair === 'casque') g.push(`<path d="M37 50 Q36 26 60 26 Q86 26 83 50 Q80 38 66 36 Q52 40 40 40Z" fill="url(#${u}h)"/><path d="M33 54 Q32 16 60 16 Q88 16 87 54" fill="none" stroke="${shade(top, .55)}" stroke-width="5.5" stroke-linecap="round"/><path d="M33 54 Q32 16 60 16 Q88 16 87 54" fill="none" stroke="${shade(top, .9)}" stroke-width="2" stroke-linecap="round" opacity=".6"/><rect x="27" y="45" width="13" height="19" rx="6" fill="${shade(top, .75)}"/><rect x="80" y="45" width="13" height="19" rx="6" fill="${shade(top, .75)}"/><rect x="30" y="48" width="7" height="13" rx="3.5" fill="${shade(top, 1.15)}"/><rect x="83" y="48" width="7" height="13" rx="3.5" fill="${shade(top, 1.15)}"/>`);
-  if (look.hair === 'casquette') g.push(`<path d="M38 48 Q38 40 46 38 Q60 34 74 38 Q82 40 82 48Z" fill="url(#${u}h)"/><path d="M36 44 Q36 22 60 22 Q84 22 84 44 Q60 36 36 44Z" fill="${shade(top, .95)}"/><path d="M60 40 Q86 38 98 44 Q86 48 66 46Z" fill="${shade(top, .7)}"/><circle cx="60" cy="23" r="2.2" fill="${shade(top, .6)}"/>`);
-  if (look.hair === 'bonnet') g.push(`<path d="M35 46 Q34 18 60 16 Q86 18 85 46Z" fill="${shade(top, 1.0)}"/><rect x="33" y="40" width="54" height="9" rx="4.5" fill="${shade(top, .72)}"/><circle cx="60" cy="14" r="6" fill="#fff"/><path d="M44 22 v18 M52 19 v21 M60 18 v22 M68 19 v21 M76 22 v18" stroke="${shade(top, .8)}" stroke-width="1.2"/>`);
-  if (look.hair === 'ras') g.push(`<path d="M38 46 Q38 28 60 28 Q82 28 82 46 Q74 36 60 35 Q46 36 38 46Z" fill="${hc}" opacity=".55"/>`);
-  // visage
-  if (mood === 'happy') {
-    g.push(`<path d="M46 55 q5 -6 10 0 M64 55 q5 -6 10 0" stroke="#2a1a12" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
-    g.push(`<path d="M51 63 q9 10 18 0 Z" fill="#7a2a1e"/><path d="M54 66 q6 4 12 0" fill="#E8836B"/>`);
-  } else if (mood === 'wink') {
-    g.push(`<ellipse cx="51" cy="54" rx="3.3" ry="4" fill="#2a1a12"/><circle cx="52.2" cy="52.6" r="1.1" fill="#fff"/><path d="M64 55 q5 -4 10 0" stroke="#2a1a12" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
-    g.push(`<path d="M52 64 q8 7 16 -1" stroke="#7a3b2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
-  } else if (sad) {
-    g.push(`<path d="M47 54 q5 3 9 0 M64 54 q5 3 9 0" stroke="#2a1a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
-    g.push(`<path d="M54 67 q6 -3 12 0" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
-  } else {
-    g.push(`<g class="ava-eyes"><ellipse cx="51" cy="54" rx="3.3" ry="4" fill="#2a1a12"/><ellipse cx="69" cy="54" rx="3.3" ry="4" fill="#2a1a12"/><circle cx="52.2" cy="52.6" r="1.1" fill="#fff"/><circle cx="70.2" cy="52.6" r="1.1" fill="#fff"/></g>`);
-    g.push(`<path d="M53 65 q7 5 14 0" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+function avatarSVG(lv, color, mood, size, over, locked) { return AV.avatar(avaOpts(Object.assign({ lv, mood, size, locked }, color ? { c: color } : {}, over || {}))); }
+/* ---------- Trophées : calcul de la progression ---------- */
+function avaProg(t) { // [où en est l'élève, objectif]
+  if (t.fam) {
+    const f = t.fam.id, i = t.t, goal = t.fam.at[i];
+    if (f === 'read') return [ava.readMin || 0, goal];
+    if (f === 'streak') return [Math.max(streakCount(), ava.bestStreak || 0), goal];
+    if (f === 'vid') return [ava.vids || 0, goal];
+    if (f === 'focus') return [ava.focusN || 0, goal];
+    return [i === 0 ? (ava.opened ? 1 : 0) : Object.keys(ava.ended || {}).length, goal];
   }
-  g.push(`<path d="M46 47 q5 -3 10 -1 M64 46 q5 -2 10 1" stroke="${shade(hc, .9)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
-  g.push(`<ellipse cx="60" cy="60" rx="2.6" ry="2" fill="${shade(sk, .8)}"/>`);
-  g.push(`<ellipse cx="45" cy="62" rx="4" ry="2.4" fill="#E8836B" opacity=".28"/><ellipse cx="75" cy="62" rx="4" ry="2.4" fill="#E8836B" opacity=".28"/>`);
-  if (look.glasses) g.push(`<g fill="none" stroke="#3a2418" stroke-width="2"><circle cx="51" cy="54" r="7"/><circle cx="69" cy="54" r="7"/><path d="M58 54 h4"/></g>`);
-  // accessoires de niveau
-  const capShown = lv >= 5 && !['casquette', 'bonnet', 'casque'].includes(look.hair) && (look.acc || '') !== 'couronne' && (look.acc || '') !== 'casque';
-  if (lv >= 1 && !capShown && (look.acc || '') !== 'casque' && look.hair !== 'casque') g.push(`<g transform="rotate(-35 86 46)"><rect x="80" y="43" width="16" height="4.4" rx="1" fill="#F4C542"/><path d="M96 43 l5 2.2 l-5 2.2z" fill="#E8C9A0"/><rect x="78" y="43" width="3" height="4.4" fill="#E0457B"/></g>`); // crayon sur l'oreille
-  if (lv >= 2 && !toga) g.push(`<path d="M40 84 L46 120 M80 84 L74 120" stroke="#1b3a5c" stroke-width="5" stroke-linecap="round"/>`); // sac à dos
-  if (lv >= 3) g.push(`<path d="M54 86 L60 96 L66 86" fill="none" stroke="#E8792B" stroke-width="2.4"/><circle cx="60" cy="101" r="6" fill="#F4C542" stroke="#fff" stroke-width="1.5"/><text x="60" y="104" text-anchor="middle" font-size="7" font-weight="800" fill="#7a5a00" font-family="sans-serif">${lv + 1}</text>`);
-  const acc = look.acc || 'aucun';
-  if (acc === 'boucles') g.push(`<circle cx="37" cy="63" r="2.6" fill="#F4C542"/><circle cx="83" cy="63" r="2.6" fill="#F4C542"/>`);
-  if (acc === 'soleil') g.push(`<g><path d="M42 49 h16 v6 q0 6 -8 6 q-8 0 -8 -6Z M62 49 h16 v6 q0 6 -8 6 q-8 0 -8 -6Z" fill="#111"/><path d="M58 51 h4 M38 50 h4 M78 50 h4" stroke="#111" stroke-width="2"/><path d="M45 51 l4 0" stroke="#fff" stroke-width="1.4" opacity=".6"/></g>`);
-  if (acc === 'casque') g.push(`<path d="M33 54 Q32 16 60 16 Q88 16 87 54" fill="none" stroke="#B8860B" stroke-width="5.5" stroke-linecap="round"/><path d="M33 54 Q32 16 60 16 Q88 16 87 54" fill="none" stroke="#FFE08A" stroke-width="2" stroke-linecap="round"/><rect x="27" y="45" width="13" height="19" rx="6" fill="#D4A017"/><rect x="80" y="45" width="13" height="19" rx="6" fill="#D4A017"/><rect x="30" y="48" width="7" height="13" rx="3.5" fill="#FFE08A"/><rect x="83" y="48" width="7" height="13" rx="3.5" fill="#FFE08A"/>`);
-  if (acc === 'chaine') g.push(`<path d="M47 82 Q60 100 73 82" fill="none" stroke="#F4C542" stroke-width="2.6" stroke-dasharray="3 1.5"/><circle cx="60" cy="93" r="4" fill="#F4C542" stroke="#fff" stroke-width="1"/>`);
-  if (lv === 4 && false) g.push(`<path d="M36 50 Q36 22 60 22 Q84 22 84 50" fill="none" stroke="#1b2a3a" stroke-width="4"/><rect x="31" y="46" width="9" height="15" rx="4" fill="#E8792B"/><rect x="80" y="46" width="9" height="15" rx="4" fill="#E8792B"/>`); // casque audio
-  g.push(`</g>`);
-  if (lv >= 5 && !['casquette', 'bonnet', 'casque'].includes(look.hair) && (look.acc || '') !== 'couronne' && (look.acc || '') !== 'casque') g.push(`<g class="ava-cap"><path d="M34 28 L60 16 L86 28 L60 40Z" fill="#1b2a3a"/><path d="M46 32 v8 q14 6 28 0 v-8" fill="#22344a"/><path d="M86 28 v12" stroke="#F4C542" stroke-width="2"/><circle cx="86" cy="42" r="2.4" fill="#F4C542"/></g>`); // toque de diplômé
-  if ((look.acc || '') === 'couronne') g.push(`<path d="M42 26 l6 -14 l12 10 l12 -10 l6 14z" fill="#F4C542" stroke="#fff" stroke-width="1.4"/><circle cx="48" cy="12" r="2.4" fill="#E0457B"/><circle cx="60" cy="20" r="2.4" fill="#2f7de1"/><circle cx="72" cy="12" r="2.4" fill="#23a06a"/>`);
-  if (lv >= 6 && !sad) g.push(`<g class="ava-sparks" fill="#fff"><path d="M14 30 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/><path d="M104 22 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6z"/><path d="M108 88 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6z"/></g>`);
-  if (sad) g.push(`<text x="92" y="22" font-size="12" fill="#9fb3c8" font-family="sans-serif" font-weight="700">z z</text>`);
-  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" class="ava-svg ${sad ? 'tired' : ''}" style="${locked ? 'filter:grayscale(1) brightness(.6)' : ''}">${g.join('')}</svg>`;
+  if (t.id === 'parfaite') { let n = 0; const d = new Date(), m = ava.dayMin || {}; if ((m[dayStr(d)] || 0) < 30) d.setDate(d.getDate() - 1); while ((m[dayStr(d)] || 0) >= 30 && n < 7) { n++; d.setDate(d.getDate() - 1); } return [n, 7]; }
+  if (t.id === 'weekend') { const set = new Set(readDays()), ok = [...set].some((x) => { const d = new Date(x + 'T12:00:00Z'); if (d.getUTCDay() !== 6) return false; d.setUTCDate(d.getUTCDate() + 1); return set.has(dayStr(d)); }); return [ok ? 1 : 0, 1]; }
+  if (t.id === 'diplome') return [avaLevel(ava.xp) + 1, 9];
+  if (t.id === 'roi') return [avaLevel(ava.xp) + 1, 10];
+  return [(ava.done || {})[t.id] ? 1 : 0, 1]; // hibou, levetot, retour : signalés par avaDone()
+}
+function avaDone(id) { ava.done = ava.done || {}; if (!ava.done[id]) { ava.done[id] = 1; avaSave(ava); } avaCheck(); }
+/* Vérifie tous les trophées ; ceux qui viennent d'être atteints sont annoncés un par un. */
+function avaCheck(quiet) {
+  ava.bestStreak = Math.max(ava.bestStreak || 0, streakCount());
+  let changed = false;
+  AVA_TROPHIES.forEach((t) => {
+    if (ava.trophies[t.id]) return; const [a, b] = avaProg(t); if (a < b) return;
+    ava.trophies[t.id] = dayStr(new Date()); changed = true;
+    const s = avaSex(), k = t.r.f ? s : Object.keys(t.r)[0];
+    t.r[k].forEach((x) => { if (!ava.fresh.includes(k + ':' + x)) ava.fresh.push(k + ':' + x); });
+    if (!quiet) avaPopQ.push(t);
+  });
+  avaSave(ava);
+  if (changed) { renderAvatar(); avaPopNext(); }
+}
+const avaPopQ = []; let avaPopOn = false;
+function avaReward(t) { const s = avaSex(), k = t.r.f ? s : Object.keys(t.r)[0]; return { k, ids: t.r[k] }; }
+function avaWear(k, id) { return k === 'f' || k === 'g' ? { jewel: id } : k === 'hat' ? { hat: id, phones: 'aucun' } : k === 'phones' ? { phones: id, hat: 'aucun' } : { [k]: id }; }
+function avaPopNext() {
+  if (avaPopOn || !avaPopQ.length) return; avaPopOn = true;
+  const t = avaPopQ.shift(), r = avaReward(t), el = document.createElement('div');
+  el.className = 'tro-pop av2';
+  el.innerHTML = `<span class="tp-a">${avatarSVG(0, null, 'happy', 58, avaWear(r.k, r.ids[r.ids.length - 1]))}</span><span><b>Trophée débloqué !</b>${avaTxt(t.n)}<small>Tu gagnes : ${r.ids.map((x) => avaItemName(r.k, x)).join(' et ')}</small></span>`;
+  document.body.appendChild(el); vib([15, 40, 15]); sfx('trophy');
+  let over = false; const end = () => { if (over) return; over = true; el.classList.add('out'); setTimeout(() => { el.remove(); avaPopOn = false; avaPopNext(); }, 450); };
+  el.addEventListener('click', () => { end(); openAvatar(r.k); });
+  setTimeout(end, 4600);
+}
+
+/* ---------- Affichage ---------- */
+const AVA_CATS = [
+  { id: 'perso', n: 'Personnage' }, { id: 'hair', n: 'Coiffure' }, { id: 'glasses', n: 'Lunettes', k: ['glasses'] }, { id: 'hat', n: 'Chapeaux', k: ['hat'] }, { id: 'phones', n: 'Casques', k: ['phones'] },
+  { id: 'jewel', n: { f: 'Bijoux', g: 'Style' }, k: ['f', 'g'] }, { id: 'outfit', n: 'Tenues', k: ['outfit'] }, { id: 'bg', n: 'Fonds', k: ['bg'] }, { id: 'pet', n: 'Objets', k: ['pet'] },
+];
+let avaTab = 'habiller', avaCat = 'perso';
+const avaCalm = (h) => h.replace('class="ava-svg', 'class="still ava-svg');
+const avaZoom = (h, v) => h.replace('viewBox="0 0 240 240"', `viewBox="${v}"`).replace('class="still ava-svg', 'class="zoomed still ava-svg');
+function avaThumb(k, over, locked, size) {
+  const h = avaCalm(avatarSVG(0, null, 'ok', size || 66, over, locked));
+  return k === 'glasses' ? avaZoom(h, '54 34 132 132') : (k === 'f' || k === 'g') ? avaZoom(h, '44 78 152 152') : h;
+}
+const avaDots = (list, cur, attr) => `<div class="av-dots">${list.map(([n, c], i) => `<button data-${attr}="${attr === 'skin' ? i : c}" title="${n}" aria-label="${n}" style="background:${c}" class="${(attr === 'skin' ? i : c) === cur ? 'on' : ''}"></button>`).join('')}</div>`;
+// Du plus facile au plus difficile à obtenir.
+function avaSorted(k, list) {
+  const rank = (id) => { const h = AVA_HOW[k + ':' + id]; if (!h) return -1; if (h.lv !== undefined) return h.lv; const t = AVA_TROPHIES.find((x) => x.id === h.tr); return t.fam ? t.t * 2 : { hibou: 1, levetot: 1, weekend: 1, retour: 3, parfaite: 3, diplome: 7, roi: 8 }[t.id]; };
+  return list.map((x, i) => [x, rank(x[0]), i]).sort((m, n) => m[1] - n[1] || m[2] - n[2]).map((x) => x[0]);
+}
+function avaGrid(k, list, cur) {
+  return `<div class="av-grid">${avaSorted(k, list).map(([id, n]) => {
+    const ok = avaHas(k, id), nw = ava.fresh.includes(k + ':' + id);
+    return `<button data-item="${k}:${id}" class="${id === cur ? 'on' : ''}${ok ? '' : ' lock'}">${avaThumb(k, avaWear(k, id))}<b>${avaTxt(n)}</b>${ok ? (nw ? '<i class="nw">Nouveau</i>' : '') : `<i>🔒 ${avaHowTxt(k, id)}</i>`}</button>`;
+  }).join('')}</div>`;
+}
+function avaCatHTML() {
+  const l = ava.look, s = avaSex(), T = (t) => `<div class="av-t">${t}</div>`;
+  switch (avaCat) {
+    case 'perso': return T('Fille ou garçon') + `<div class="av-sex">${['f', 'g'].map((x) => `<button data-sex="${x}" class="${s === x ? 'on' : ''}">${avaThumb('', { sex: x }, false, 92)}<b>${x === 'f' ? 'Fille' : 'Garçon'}</b></button>`).join('')}</div>` + T('Couleur de peau') + avaDots(AV.SKINS.map((c, i) => ['Peau ' + (i + 1), c]), l.skin, 'skin').replace('av-dots', 'av-dots big');
+    case 'hair': return T('Couleur de cheveux') + avaDots(AV.HAIR_COLORS, l.hc, 'hc') + T('Coiffure') + `<div class="av-grid">${AV.HAIRS[s].map(([id, n]) => `<button data-hair="${id}" class="${l.hair[s] === id ? 'on' : ''}">${avaThumb('', { hair: id, hat: 'aucun', phones: 'aucun' })}<b>${n}</b></button>`).join('')}</div>`;
+    case 'glasses': return T('Couleur de la monture') + avaDots(AV.GLASS_COLORS, l.gc, 'gc') + T('Lunettes') + avaGrid('glasses', AV.GLASSES, l.glasses);
+    case 'hat': return T('Couleur') + avaDots(AV.COLORS, l.ac, 'ac') + T('Chapeaux et coiffes') + avaGrid('hat', AV.HATS, l.hat);
+    case 'phones': return T('Couleur') + avaDots(AV.COLORS, l.ac, 'ac') + T('Casques audio') + avaGrid('phones', AV.HEADPHONES, l.phones);
+    case 'jewel': return (s === 'g' ? T('Couleur (nœud, écharpe, cravate)') + avaDots(AV.COLORS, l.ac, 'ac') : '') + T(s === 'f' ? 'Bijoux' : 'Style') + avaGrid(s, AV.JEWELS[s], l.jewel[s]);
+    case 'outfit': return T("Couleur de l'habit") + avaDots(AV.COLORS, ava.color, 'c') + T('Tenues') + avaGrid('outfit', AV.OUTFITS, l.outfit);
+    case 'bg': return T('Fonds') + avaGrid('bg', AV.BGS, l.bg);
+    default: return T('Objets') + avaGrid('pet', AV.PETS, l.pet);
+  }
+}
+function avaPathHTML() {
+  const lv = avaLevel(ava.xp), best = avaLevel(Math.max(ava.best || 0, ava.xp));
+  return `<p class="av-p">Chaque niveau donne une tenue, un fond et un nouveau cadre. Ce que tu débloques reste à toi.</p><div class="av-path">${AVA_LEVELS.map((L, i) => {
+    const N = AVA_LEVELS[i + 1], pct = i < lv ? 100 : i > lv ? 0 : N ? Math.round((ava.xp - L.xp) / (N.xp - L.xp) * 100) : 100;
+    return `<div class="${i <= best ? 'got' : ''}${i === lv ? ' cur' : ''}">${avaCalm(avatarSVG(i, null, 'ok', 78, { outfit: L.o[L.o.length - 1], bg: L.b[L.b.length - 1] }))}<div><span>Niveau ${i + 1} · ${L.xp.toLocaleString('fr-FR')} XP</span><b>${L.name}</b><small>${L.o.map((x) => avaItemName('outfit', x)).join(', ')} · fond ${L.b.map((x) => avaItemName('bg', x)).join(', ')}</small>${i === lv && N ? `<div class="ava-bar"><i style="width:${pct}%"></i></div><small>Encore ${(N.xp - ava.xp).toLocaleString('fr-FR')} XP avant « ${N.name} »</small>` : ''}</div>${i === lv ? '<em>Tu es ici</em>' : i <= best ? '<em>✓</em>' : '<em>🔒</em>'}</div>`;
+  }).join('')}</div>`;
+}
+function avaTroCard(t) {
+  const got = !!ava.trophies[t.id], r = avaReward(t), [a, b] = avaProg(t), u = t.fam ? t.fam.u : (n) => n;
+  return `<button data-go="${r.k}" class="${got ? 'got' : ''}">${t.fam ? `<em class="t${t.t}">${AVA_TIERS[t.t]}</em>` : ''}<span class="av-r">${r.ids.map((x) => avaThumb(r.k, avaWear(r.k, x), false, t.fam && r.ids.length > 1 ? 56 : 66)).join('')}</span><b>${t.fam ? t.d : avaTxt(t.n)}</b><small>${t.fam ? '' : t.d + '<br>'}${r.ids.map((x) => avaItemName(r.k, x)).join(' + ')}</small>${got ? '<i class="ok">Gagné ✓</i>' : b > 1 ? `<div class="ava-bar"><i style="width:${Math.min(100, Math.round(a / b * 100))}%"></i></div><i>${u(Math.min(a, b))} / ${u(b)}</i>` : '<i>À gagner</i>'}</button>`;
+}
+function avaTroHTML() {
+  return AVA_FAMILIES.map((f) => `<div class="av-fam"><h4>${f.n}</h4><p>${avaTxt(f.w)}.</p><div class="av-tro">${AVA_TROPHIES.filter((t) => t.fam === f).map(avaTroCard).join('')}</div></div>`).join('')
+    + `<div class="av-fam"><h4>Défis</h4><p>Des trophées surprises, pour les moments à part.</p><div class="av-tro">${AVA_DARES.map(avaTroCard).join('')}</div></div>`;
+}
+/* Les deux récompenses les plus proches : ce qui donne envie de continuer. */
+function avaNextHTML() {
+  const lv = avaLevel(ava.xp), N = AVA_LEVELS[lv + 1], out = [];
+  if (N) out.push(`<button data-tab="parcours">${avaCalm(avatarSVG(lv + 1, null, 'ok', 54, { outfit: N.o[0], bg: N.b[0] }))}<span><b>${avaItemName('outfit', N.o[0])}</b><small>Encore ${(N.xp - ava.xp).toLocaleString('fr-FR')} XP</small></span></button>`);
+  const t = AVA_TROPHIES.filter((x) => !ava.trophies[x.id] && !['roi', 'diplome'].includes(x.id) && !(x.fam && x.t > 0 && !ava.trophies[x.fam.id + x.t])).map((x) => { const [a, b] = avaProg(x); return { x, p: a / b, a, b }; }).sort((m, n) => n.p - m.p)[0];
+  if (t) { const r = avaReward(t.x); out.push(`<button data-tab="trophees">${avaThumb(r.k, avaWear(r.k, r.ids[0]), false, 54)}<span><b>${avaItemName(r.k, r.ids[0])}</b><small>${t.x.d}</small></span></button>`); }
+  return out.length ? `<div class="av-t">Tes prochaines récompenses</div><div class="av-next">${out.join('')}</div>` : '';
+}
+function renderAvaBody() {
+  const el = document.getElementById('av-body'); if (!el) return;
+  document.querySelectorAll('#av-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === avaTab));
+  document.getElementById('ava-tro-n').textContent = `${AVA_TROPHIES.filter((t) => ava.trophies[t.id]).length}/${AVA_TROPHIES.length}`;
+  const cats = document.getElementById('av-cats'), left = cats.scrollLeft; cats.style.display = avaTab === 'habiller' ? 'flex' : 'none';
+  const s = avaSex();
+  cats.innerHTML = AVA_CATS.map((c) => { const nw = (c.k || []).some((k) => (k !== 'f' && k !== 'g' || k === s) && ava.fresh.some((x) => x.startsWith(k + ':'))); return `<button data-cat="${c.id}" class="${c.id === avaCat ? 'on' : ''}">${avaTxt(c.n)}${nw ? '<u></u>' : ''}</button>`; }).join('');
+  cats.scrollLeft = left;
+  if (cats.dataset.at !== avaCat) { cats.dataset.at = avaCat; const on = cats.querySelector('.on'); if (on) cats.scrollLeft = on.offsetLeft - cats.clientWidth / 2 + on.offsetWidth / 2; }
+  el.innerHTML = avaTab === 'parcours' ? avaPathHTML() : avaTab === 'trophees' ? avaTroHTML() : avaCatHTML();
 }
 function avaMood() {
   const today = dayStr(new Date());
@@ -2992,38 +3407,40 @@ function avaMood() {
 function renderAvatar() {
   const lv = avaLevel(ava.xp), L = AVA_LEVELS[lv], N = AVA_LEVELS[lv + 1];
   const pct = N ? Math.round(((ava.xp - L.xp) / (N.xp - L.xp)) * 100) : 100;
-  const name = ava.name || 'Ton avatar';
   const mini = document.getElementById('ava-mini');
   if (mini) {
-    mini.innerHTML = avatarSVG(lv, ava.color, avaMood(), 64);
-    document.getElementById('ava-name').textContent = name;
+    mini.innerHTML = avatarSVG(lv, null, avaMood(), 68);
+    document.getElementById('ava-name').textContent = ava.name || 'Ton avatar';
     document.getElementById('ava-form').textContent = `${L.name} · Niv. ${lv + 1}` + (avaMood() === 'tired' ? ' · fatigué' : '');
     document.getElementById('ava-bar-fill').style.width = pct + '%';
     document.getElementById('ava-xp').textContent = N ? `${ava.xp} / ${N.xp} XP` : `${ava.xp} XP · niveau max`;
+    document.getElementById('ava-card').classList.toggle('fresh', ava.fresh.length > 0);
   }
-  const big = document.getElementById('ava-big');
-  if (big && document.getElementById('ava-sheet').classList.contains('open')) {
-    big.innerHTML = avatarSVG(lv, ava.color, avaMood(), 190);
-    document.getElementById('ava-form-big').textContent = `${L.name} · Niveau ${lv + 1}`;
-    document.getElementById('ava-bar-big').style.width = pct + '%';
-    document.getElementById('ava-next').textContent = N
-      ? `Encore ${N.xp - ava.xp} XP pour devenir « ${N.name} »`
-      : 'Tu as atteint la forme ultime. Ne la laisse pas retomber !';
-    document.getElementById('ava-s-energy').textContent = (avaMood() === 'tired' ? ava.energy : 100) + '%';
-    document.getElementById('ava-s-streak').textContent = streakCount();
-    document.getElementById('ava-s-today').textContent = ava.todayXp || 0;
-    document.getElementById('ava-colors').innerHTML = AVA_COLORS.map((c) =>
-      `<button data-c="${c}" style="background:${c}" class="${c === ava.color ? 'on' : ''}"></button>`).join('');
-    const L2 = ava.look || {};
-    document.getElementById('ava-skins').innerHTML = AVA_SKINS.map((c) => `<button data-skin="${c}" style="background:${c}" class="${c === L2.skin ? 'on' : ''}"></button>`).join('');
-    document.getElementById('ava-hcols').innerHTML = AVA_HAIR_COLORS.map((c) => `<button data-hc="${c}" style="background:${c}" class="${c === L2.hairColor ? 'on' : ''}"></button>`).join('');
-    document.getElementById('ava-hairs').innerHTML = AVA_HAIRS.map((h) => `<button data-hair="${h}" class="${h === L2.hair ? 'on' : ''}">${avatarSVG(0, ava.color, 'ok', 34, Object.assign({}, L2, { hair: h }))}</button>`).join('');
-    document.getElementById('ava-glasses').innerHTML = `<button data-gl="0" class="${!L2.glasses ? 'on' : ''}">Non</button><button data-gl="1" class="${L2.glasses ? 'on' : ''}">Oui</button>`;
-    renderAvaExtras();
-    document.getElementById('ava-path').innerHTML = AVA_LEVELS.map((l, k) =>
-      `<div class="${k <= lv ? 'got' : ''} ${k === lv ? 'cur' : ''}">${avatarSVG(k, ava.color, 'ok', 44, null, k > lv)}<span>${l.name}</span></div>`).join('');
-  }
+  if (!document.getElementById('ava-sheet').classList.contains('open')) return;
+  document.getElementById('ava-big').innerHTML = avatarSVG(lv, null, avaMood(), 168);
+  document.getElementById('av-peek').innerHTML = avaCalm(avatarSVG(lv, null, avaMood(), 104));
+  document.getElementById('ava-form-big').textContent = `${L.name} · Niveau ${lv + 1}`;
+  document.getElementById('ava-bar-big').style.width = pct + '%';
+  document.getElementById('ava-next').textContent = N ? `Encore ${(N.xp - ava.xp).toLocaleString('fr-FR')} XP pour devenir « ${N.name} »` : 'Tu as atteint la forme ultime. Ne la laisse pas retomber !';
+  document.getElementById('ava-s-energy').textContent = (avaMood() === 'tired' ? ava.energy : 100) + '%';
+  document.getElementById('ava-s-streak').textContent = streakCount();
+  document.getElementById('ava-s-today').textContent = ava.todayXp || 0;
+  document.getElementById('av-soon').innerHTML = avaNextHTML();
+  renderAvaBody();
 }
+function openAvatar(kind) {
+  if (kind) { avaTab = 'habiller'; avaCat = kind === 'f' || kind === 'g' ? 'jewel' : kind; }
+  document.getElementById('ava-sheet').classList.add('open');
+  document.getElementById('ava-name-in').value = ava.name || '';
+  renderAvatar();
+  if (kind) avaShowBody();
+}
+// Quand on descend choisir un objet, l'avatar reste visible au-dessus des onglets.
+const AVA_PEEK = 140; // hauteur du bandeau
+function avaTabsTop() { const s = document.getElementById('av-soon'); return s.offsetTop + s.offsetHeight + 16; }
+function avaShowBody() { document.querySelector('#ava-sheet .ava-panel').scrollTop = avaTabsTop() - AVA_PEEK + 2; avaStuck(); }
+function avaStuck() { const p = document.querySelector('#ava-sheet .ava-panel'); document.getElementById('av-tabs').classList.toggle('stuck', p.scrollTop >= avaTabsTop() - AVA_PEEK - 1); }
+document.querySelector('#ava-sheet .ava-panel').addEventListener('scroll', avaStuck, { passive: true });
 function avaFloat(txt) {
   const el = document.createElement('div');
   el.className = 'ava-float'; el.textContent = txt;
@@ -3032,55 +3449,73 @@ function avaFloat(txt) {
 }
 function avaLevelUp(lv) {
   vib([20, 60, 30]);
-  const ov = document.createElement('div');
+  const ov = document.createElement('div'), L = AVA_LEVELS[lv];
   ov.className = 'ava-lvup';
   const bits = Array.from({ length: 26 }, (_, i) => {
     const a = (i / 26) * Math.PI * 2, d = 90 + Math.random() * 70;
-    return `<i style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;background:${AVA_COLORS[i % AVA_COLORS.length]}"></i>`;
+    return `<i style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;background:${AVA_COLORS[(i * 3) % AVA_COLORS.length]}"></i>`;
   }).join('');
   if (typeof sfx === 'function') sfx('level');
-  ov.innerHTML = `<div class="lv-box"><div class="lv-burst">${bits}</div><div class="lv-dance">${avatarSVG(lv, ava.color, 'happy', 150)}</div>
-    <b>Niveau ${lv + 1} !</b><span>Ton avatar devient « ${AVA_LEVELS[lv].name} »</span></div>`;
+  const isNew = !ava.lvSeen || lv > ava.lvSeen; ava.lvSeen = Math.max(ava.lvSeen || 0, lv);
+  if (isNew) { L.o.forEach((x) => ava.fresh.push('outfit:' + x)); L.b.forEach((x) => ava.fresh.push('bg:' + x)); }
+  avaSave(ava);
+  const o = L.o[L.o.length - 1], b = L.b[L.b.length - 1];
+  ov.innerHTML = `<div class="lv-box"><div class="lv-burst">${bits}</div><div class="lv-dance">${avatarSVG(lv, null, 'happy', 170, isNew ? { outfit: o, bg: b } : null)}</div>
+    <b>Niveau ${lv + 1} !</b><span>Ton avatar devient « ${L.name} »</span>${isNew ? `<span class="lv-win">Tu gagnes : ${L.o.map((x) => avaItemName('outfit', x)).join(', ')}<br>Fond : ${L.b.map((x) => avaItemName('bg', x)).join(', ')}</span><button class="lv-try">Mettre la tenue</button>` : ''}</div>`;
   document.body.appendChild(ov);
-  ov.addEventListener('click', () => ov.remove());
-  setTimeout(() => ov.classList.add('out'), 2600);
-  setTimeout(() => ov.remove(), 3000);
+  let over = false; const end = () => { if (over) return; over = true; ov.classList.add('out'); setTimeout(() => ov.remove(), 400); };
+  ov.addEventListener('click', (e) => { if (e.target.closest('.lv-try')) { ava.look.outfit = o; ava.look.bg = b; ava.fresh = ava.fresh.filter((x) => x !== 'outfit:' + o && x !== 'bg:' + b); avaSave(ava); renderAvatar(); toast('Nouvelle tenue mise !'); } end(); });
+  setTimeout(end, isNew ? 7000 : 2800);
 }
-document.getElementById('ava-card').addEventListener('click', () => {
-  document.getElementById('ava-sheet').classList.add('open');
-  document.getElementById('ava-name-in').value = ava.name || '';
-  renderAvatar();
-});
+document.getElementById('ava-card').addEventListener('click', () => { if (ava.look.sex) openAvatar(); else askSex(openAvatar); });
 document.getElementById('ava-close').addEventListener('click', () => document.getElementById('ava-sheet').classList.remove('open'));
 document.getElementById('ava-sheet').addEventListener('click', (e) => { if (e.target.id === 'ava-sheet') e.currentTarget.classList.remove('open'); });
-document.getElementById('ava-name-in').addEventListener('input', (e) => { ava.name = e.target.value.trim(); avaSave(ava); renderAvatar(); });
+document.getElementById('ava-name-in').addEventListener('input', (e) => { ava.name = e.target.value.trim(); avaSave(ava); document.getElementById('ava-name').textContent = ava.name || 'Ton avatar'; });
+const AVA_BIG_HATS = ['bob', 'bonnet', 'beret', 'paille', 'noue', 'toque', 'laurier', 'couronne'];
 document.querySelector('#ava-sheet .ava-panel').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  const d = b.dataset; ava.look = ava.look || {};
-  if (d.c) ava.color = d.c;
-  else if (d.skin) ava.look.skin = d.skin;
-  else if (d.hc) ava.look.hairColor = d.hc;
-  else if (d.hair) ava.look.hair = d.hair;
-  else if (d.gl) ava.look.glasses = d.gl === '1';
-  else if (d.bg) { if (+d.lv > avaLevel(ava.xp)) { toast(`Fond débloqué au niveau ${+d.lv + 1} (« ${AVA_LEVELS[+d.lv].name} »)`); return; } ava.look.bg = d.bg; }
-  else if (d.acc) { if (d.tr && !(ava.trophies || {})[d.tr]) { const tt = AVA_TROPHIES.find((y) => y.id === d.tr); toast(`Débloque le trophée « ${tt.n} » : ${tt.d}`); return; } ava.look.acc = d.acc; }
-  else if (d.outfit) { if (+d.lv > avaLevel(ava.xp)) { toast(`Tenue débloquée au niveau ${+d.lv + 1} (« ${AVA_LEVELS[+d.lv].name} »)`); return; } ava.look.outfit = d.outfit; }
-  else return;
+  const d = b.dataset, l = ava.look, s = avaSex();
+  if (d.tab) { avaTab = d.tab; renderAvaBody(); avaShowBody(); return; }
+  if (d.cat) { avaCat = d.cat; renderAvaBody(); avaShowBody(); return; }
+  if (d.go) { avaTab = 'habiller'; avaCat = d.go === 'f' || d.go === 'g' ? 'jewel' : d.go; renderAvaBody(); avaShowBody(); return; }
+  if (d.sex) l.sex = d.sex;
+  else if (d.skin) l.skin = +d.skin;
+  else if (d.hc) l.hc = d.hc;
+  else if (d.hair) l.hair[s] = d.hair;
+  else if (d.gc) l.gc = d.gc;
+  else if (d.ac) l.ac = d.ac;
+  else if (d.c) ava.color = d.c;
+  else if (d.item) {
+    const [k, id] = d.item.split(':');
+    if (!avaHas(k, id)) { toast(`${avaItemName(k, id)} : à débloquer. ${avaHowTxt(k, id)}.`, 3000); vib(8); return; }
+    ava.fresh = ava.fresh.filter((x) => x !== d.item);
+    if (k === 'f' || k === 'g') l.jewel[s] = id; else l[k] = id;
+    // un gros casque et un grand chapeau ne vont pas ensemble
+    if (k === 'hat' && AVA_BIG_HATS.includes(id) && !['aucun', 'ecouteurs'].includes(l.phones)) l.phones = 'aucun';
+    if (k === 'phones' && !['aucun', 'ecouteurs'].includes(id) && AVA_BIG_HATS.includes(l.hat)) l.hat = 'aucun';
+  } else return;
+  if (typeof sfx === 'function') sfx('tap');
   avaSave(ava); renderAvatar();
 });
 document.getElementById('ava-big').addEventListener('click', () => {
-  const s = document.querySelector('#ava-big .ava-svg'); if (!s) return;
   avaSay('ava-bubble-big');
   const big = document.getElementById('ava-big'), lv0 = avaLevel(ava.xp);
   if (avaMood() !== 'tired') {
-    big.innerHTML = avatarSVG(lv0, ava.color, Math.random() < .5 ? 'happy' : 'wink', 190);
+    big.innerHTML = avatarSVG(lv0, null, Math.random() < .5 ? 'happy' : 'wink', 168);
     big.firstChild.classList.add('poke');
     if (typeof sfx === 'function') sfx('tap');
-    clearTimeout(big._t); big._t = setTimeout(() => { big.innerHTML = avatarSVG(lv0, ava.color, avaMood(), 190); }, 1300);
+    clearTimeout(big._t); big._t = setTimeout(() => { big.innerHTML = avatarSVG(lv0, null, avaMood(), 168); }, 1300);
   }
-  s.classList.remove('poke'); void s.getBoundingClientRect(); s.classList.add('poke');
   vib(8);
 });
+/* Première fois : l'élève choisit une fille ou un garçon. */
+function askSex(then) {
+  if (ava.look.sex || document.getElementById('sex-ask')) return;
+  const ov = document.createElement('div'); ov.id = 'sex-ask'; ov.className = 'ava-lvup';
+  ov.innerHTML = `<div class="sx-box"><h3>Choisis ton personnage</h3><p>Il va grandir avec toi jusqu’au Bac.</p><div class="av-sex">${['f', 'g'].map((x) => `<button data-sx="${x}">${avatarSVG(0, null, 'happy', 128, { sex: x })}<b>${x === 'f' ? 'Fille' : 'Garçon'}</b></button>`).join('')}</div><small>Tu pourras tout changer quand tu veux en touchant ton avatar.</small></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (e) => { const b = e.target.closest('[data-sx]'); if (!b) return; ava.look.sex = b.dataset.sx; avaSave(ava); ov.classList.add('out'); setTimeout(() => ov.remove(), 300); renderAvatar(); avaCat = 'perso'; (then || openAvatar)(); });
+}
 renderAvatar();
 if (ava.lastDecay && ava.decayShown !== dayStr(new Date())) {
   const d = ava.lastDecay;
@@ -3099,7 +3534,7 @@ function avaMessage() {
   if (N && N.xp - ava.xp <= (N.xp - AVA_LEVELS[lv].xp) * 0.15) pool.push(`Encore ${N.xp - ava.xp} XP et je deviens « ${N.name} » !`);
   if (s >= 3) pool.push(`🔥 ${s} jours d'affilée ! On ne lâche rien !`);
   pool.push('Une vidéo de QR code = +5 XP 😉', "Le Bac, c'est notre prochain level !", 'Je crois en toi !', 'Chaque minute de lecture me rend plus fort 💪');
-  if (lv < 5) pool.push(`Au niveau ${lv + 2}, je débloque une nouvelle tenue 👕`);
+  if (N) pool.push(`Au niveau ${lv + 2}, je gagne : ${avaItemName('outfit', N.o[0])} 👕`);
   return pool[Math.floor(Math.random() * Math.min(pool.length, ava.todayXp ? pool.length : 2))];
 }
 function avaSay(id, msg, ms) {
@@ -3110,65 +3545,6 @@ function avaSay(id, msg, ms) {
 }
 function homeHello() { if (document.getElementById('picker-screen').style.display !== 'none' && !document.getElementById('onb').classList.contains('open')) avaSay('ava-bubble'); }
 setTimeout(homeHello, 2200);
-
-/* ---- Trophées ---- */
-const AVA_TROPHIES = [
-  { id: 'first_book', i: '📖', n: 'Premier livre', d: 'Ouvrir un livre dans le lecteur' },
-  { id: 'first_video', i: '🎬', n: 'Première vidéo', d: 'Ouvrir une vidéo depuis un QR code' },
-  { id: 'vid10', i: '📺', n: 'Cinéphile', d: 'Ouvrir 10 vidéos' },
-  { id: 'read60', i: '⏱️', n: '1 heure', d: '1 h de lecture au total' },
-  { id: 'read600', i: '🧠', n: '10 heures', d: '10 h de lecture au total' },
-  { id: 'streak7', i: '🔥', n: 'Une semaine', d: '7 jours de révision d\'affilée' },
-  { id: 'streak30', i: '🌋', n: 'Un mois', d: '30 jours d\'affilée' },
-  { id: 'night', i: '🌙', n: 'Hibou', d: 'Réviser après 20 h' },
-  { id: 'book_end', i: '🏁', n: 'Livre terminé', d: 'Arriver à la dernière page d\'un livre' },
-  { id: 'focus1', i: '🎧', n: 'Concentré', d: 'Terminer une session du mode focus' },
-  { id: 'lvl4', i: '🛡️', n: 'Guerrier', d: 'Atteindre le niveau 4' },
-  { id: 'lvl7', i: '👑', n: 'Légende', d: 'Atteindre le niveau 7' },
-];
-function avaTrophy(id) {
-  ava.trophies = ava.trophies || {};
-  if (ava.trophies[id]) return;
-  ava.trophies[id] = dayStr(new Date()); avaSave(ava);
-  const tr = AVA_TROPHIES.find((x) => x.id === id); if (!tr) return;
-  const el = document.createElement('div');
-  el.className = 'tro-pop';
-  el.innerHTML = `<span class="tp-i">${tr.i}</span><span><b>Trophée débloqué !</b>${tr.n}</span>`;
-  document.body.appendChild(el);
-  vib([15, 40, 15]); sfx('trophy');
-  setTimeout(() => el.classList.add('out'), 3200); setTimeout(() => el.remove(), 3700);
-  renderAvatar();
-}
-
-/* ---- Tenues à débloquer ---- */
-const AVA_OUTFITS = [
-  { id: 'tshirt', n: 'T-shirt', lv: 0 }, { id: 'polo', n: 'Polo', lv: 1 }, { id: 'hoodie', n: 'Sweat', lv: 2 },
-  { id: 'carreaux', n: 'Chemise', lv: 3 }, { id: 'jean', n: 'Veste jean', lv: 4 }, { id: 'toge', n: 'Toge', lv: 5 },
-  { id: 'maillot', n: 'Maillot CI', lv: 6 },
-];
-function renderAvaExtras() {
-  const lv = avaLevel(ava.xp), L = ava.look || {};
-  const o = document.getElementById('ava-outfits');
-  if (o) o.innerHTML = AVA_OUTFITS.map((x) => {
-    const lock = x.lv > lv;
-    return `<button data-outfit="${x.id}" data-lv="${x.lv}" class="${(L.outfit || 'tshirt') === x.id ? 'on' : ''} ${lock ? 'lock' : ''}">${avatarSVG(0, ava.color, 'ok', 46, Object.assign({}, L, { outfit: x.id }), lock)}<span>${lock ? '🔒 Niv. ' + (x.lv + 1) : x.n}</span></button>`;
-  }).join('');
-  const got0 = ava.trophies || {};
-  const bgs = document.getElementById('ava-bgs');
-  if (bgs) bgs.innerHTML = AVA_BGS.map((x) => {
-    const lock = x.lv > lv;
-    return `<button data-bg="${x.id}" data-lv="${x.lv}" class="${(L.bg || 'uni') === x.id ? 'on' : ''} ${lock ? 'lock' : ''}">${avatarSVG(0, ava.color, 'ok', 46, Object.assign({}, L, { bg: x.id }), lock)}<span>${lock ? '🔒 Niv. ' + (x.lv + 1) : x.n}</span></button>`;
-  }).join('');
-  const accs = document.getElementById('ava-accs');
-  if (accs) accs.innerHTML = AVA_ACCS.map((x) => {
-    const lock = x.tr && !got0[x.tr];
-    const trn = x.tr ? (AVA_TROPHIES.find((y) => y.id === x.tr) || {}).n : '';
-    return `<button data-acc="${x.id}" data-tr="${x.tr || ''}" class="${(L.acc || 'aucun') === x.id ? 'on' : ''} ${lock ? 'lock' : ''}">${avatarSVG(0, ava.color, 'ok', 46, Object.assign({}, L, { acc: x.id }), lock)}<span>${lock ? '🔒 ' + trn : x.n}</span></button>`;
-  }).join('');
-  const tr = document.getElementById('ava-trophies'), got = ava.trophies || {};
-  if (tr) tr.innerHTML = AVA_TROPHIES.map((x) => `<div class="${got[x.id] ? 'got' : ''}" title="${x.d}"><span>${got[x.id] ? x.i : '?'}</span><b>${x.n}</b><i>${x.d}</i></div>`).join('');
-  const n = document.getElementById('ava-tro-n'); if (n) n.textContent = `${Object.keys(got).length}/${AVA_TROPHIES.length}`;
-}
 
 /* ================= Sons, vibrations, réglages ================= */
 function vib(p) { try { if (localStorage.getItem('lub-vib') !== '0' && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
@@ -3395,10 +3771,10 @@ function focusDone() {
   sfx('done'); vib([30, 60, 30, 60, 60]);
   ava.focusN = (ava.focusN || 0) + 1; avaSave(ava);
   const ov = document.createElement('div'); ov.className = 'ava-lvup';
-  ov.innerHTML = `<div class="lv-box"><div class="lv-dance">${avatarSVG(avaLevel(ava.xp), ava.color, 'happy', 140)}</div><b>Session réussie !</b><span>${min} min de concentration · +${bonus} XP</span></div>`;
+  ov.innerHTML = `<div class="lv-box"><div class="lv-dance">${avatarSVG(avaLevel(ava.xp), null, 'happy', 140)}</div><b>Session réussie !</b><span>${min} min de concentration · +${bonus} XP</span></div>`;
   document.body.appendChild(ov); ov.addEventListener('click', () => ov.remove());
   setTimeout(() => ov.classList.add('out'), 2600); setTimeout(() => ov.remove(), 3000);
-  gainXP(bonus, 'focus' + Date.now()); avaTrophy('focus1');
+  gainXP(bonus, 'focus' + Date.now()); avaCheck();
 }
 /* La pastille du minuteur se déplace : on la fait glisser où on veut (position retenue). */
 (function dragFocus() {
@@ -3433,6 +3809,8 @@ document.addEventListener('visibilitychange', () => {
   else focus.hiddenAt = null;
 });
 
+setTimeout(() => { const q = ava.quiet; delete ava.quiet; avaCheck(q); if (q) { ava.fresh = []; avaSave(ava); renderAvatar(); } }, 60);
+
 /* ---------------- Guide de démarrage (première ouverture) ---------------- */
 (function onboarding() {
   const ov = document.getElementById('onb'), track = document.getElementById('onb-track');
@@ -3445,8 +3823,7 @@ document.addEventListener('visibilitychange', () => {
     <div class="ap-qr qr-auto"><div class="ap-qr-img">${'<svg viewBox=\"0 0 25 25\" shape-rendering=\"crispEdges\"><path d=\"M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z\"/></svg>'}</div><i class="qc tl"></i><i class="qc tr"></i><i class="qc bl"></i><i class="qc br"></i></div>
     <div class="ap-cap">Scanne pour approfondir</div>
     <div class="ap-tap"></div></div>`;
-  const lk = (ava && ava.look) || {};
-  document.getElementById('onb-art3').innerHTML = `<div class="art-evo">${avatarSVG(0, ava.color, 'ok', 70, lk)}<span>›</span>${avatarSVG(3, ava.color, 'ok', 84, lk)}<span>›</span>${avatarSVG(6, ava.color, 'ok', 100, lk)}</div>`;
+  document.getElementById('onb-art3').innerHTML = `<div class="art-evo">${avatarSVG(0, null, 'ok', 72, { sex: 'g' })}<span>›</span>${avatarSVG(5, null, 'ok', 86, { sex: 'f', outfit: 'wax', bg: 'ciel', hair: 'puffs', skin: 6, jewel: 'creoles', c: '#7A2E7E' })}<span>›</span>${avatarSVG(9, null, 'ok', 104, { sex: 'g', outfit: 'armure', bg: 'espace', hat: 'couronne', phones: 'aucun' })}</div>`;
   document.getElementById('onb-art4').innerHTML = `<div class="art-dl"><div class="bac-l"><span class="bac-j">J-${Math.max(0, daysUntil(bacDate()))}</span><span class="bac-t">avant le Bac</span></div><div class="bac-bar"><i style="width:55%"></i></div><div class="art-dl-i">⚡ Interro · Physique-Chimie <b>demain</b></div><div class="art-dl-i">📝 Devoir · Maths <b>dans 5 jours</b></div></div>`;
   document.getElementById('onb-art5').innerHTML = `<div class="art-tools"><div><span>⏱️</span>Focus</div><div><span>🌙</span>Nocturne</div></div>`;
   const LAST = 4;
@@ -3456,7 +3833,7 @@ document.addEventListener('visibilitychange', () => {
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
     next.textContent = i === LAST ? "C'est parti !" : 'Suivant';
   }
-  function close() { ov.classList.remove('open'); try { localStorage.setItem('lub-onb', '1'); } catch (e) {} setTimeout(homeHello, 500); }
+  function close() { ov.classList.remove('open'); try { localStorage.setItem('lub-onb', '1'); } catch (e) {} setTimeout(homeHello, 500); setTimeout(() => askSex(() => {}), 350); }
   window.openOnboarding = () => { go(0); ov.classList.add('open'); };
   next.addEventListener('click', () => (i === LAST ? close() : go(i + 1)));
   document.getElementById('onb-skip').addEventListener('click', close);
@@ -3468,7 +3845,7 @@ document.addEventListener('visibilitychange', () => {
   });
   document.getElementById('guide-again').addEventListener('click', (e) => { e.preventDefault(); window.openOnboarding(); });
   let seen = null; try { seen = localStorage.getItem('lub-onb'); } catch (e) {}
-  if (!seen) setTimeout(window.openOnboarding, 400);
+  if (!seen) setTimeout(window.openOnboarding, 400); else setTimeout(() => askSex(), 2300);
 })();
 
 
