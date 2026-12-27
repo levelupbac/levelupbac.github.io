@@ -1376,6 +1376,7 @@ function showPicker() {
     : "Ouvre ton ebook LEVEL UP BAC (fichier PDF) ou scanne un QR code.";
   document.getElementById('picker-back-link').style.display = hasDocs ? 'block' : 'none';
   document.getElementById('picker-screen').style.display = 'flex';
+  if (typeof avaHomeBravo === 'function') avaHomeBravo();
   if (typeof renderLibrary === 'function') renderLibrary();
 }
 function hidePicker() {
@@ -3119,26 +3120,27 @@ const EXPR = {
   hourra: { e: 'joie', b: 'haut', m: 'grand', fx: 'confettis', mv: 'saute', t: 1700 }, encoin: { e: 'mi', b: 'un', m: 'coin', mv: 'recule', t: 1800 },
   regard: { e: 'mi', x: 2.2, m: 'coin', b: 'un', mv: 'penche', t: 1800 }, salut: { e: 'mi', b: 'haut', m: 'coin', mv: 'menton', t: 1400 },
   timide: { e: 'ouvert', x: -2, y: 1.5, b: 'inquiet', m: 'petit', r: 1, mv: 'penche2', t: 1900 }, cache: { e: 'ferme', b: 'inquiet', m: 'petit', r: 1, mv: 'penche2', t: 1800 },
-  surpris: { e: 'rond', b: 'haut', m: 'o', fx: 'excl', mv: 'saute', t: 1500 }, question: { e: 'ouvert', x: 2, y: -1.7, b: 'un', m: 'plat', fx: 'quest', mv: 'penche', t: 1900 },
+  question: { e: 'ouvert', x: 2, y: -1.7, b: 'un', m: 'plat', fx: 'quest', mv: 'penche', t: 1900 },
+  content: { e: 'rond', b: 'haut', m: 'grand', fx: 'eclat', mv: 'saute', t: 1600 },
   observe: { e: 'rond', b: 'haut', m: 'petit', mv: 'observe', t: 1900 }, etoiles: { e: 'etoiles', b: 'haut', m: 'grand', fx: 'eclat', mv: 'saute', t: 1800 },
   fonce: { e: 'ouvert', b: 'fronce', m: 'dents', fx: 'eclair', mv: 'fonce', t: 1700 }, reve: { e: 'ouvert', x: 1.6, y: -1.8, b: 'haut', m: 'petit', fx: 'bulle', mv: 'balance', t: 2200 },
   siffle: { e: 'mi', b: 'haut', m: 'siffle', fx: 'notes', mv: 'balance', t: 2200 }, zen: { e: 'ferme', m: 'petit', mv: 'respire', t: 2200 },
   baille: { e: 'ferme', b: 'haut', m: 'baille', mv: 'recule', t: 1800 }, fier: { e: 'joie', b: 'haut', m: 'dents', fx: 'eclat', mv: 'menton', t: 1800 },
   lunettes: { e: 'rond', b: 'haut', m: 'coin', gl: 1, t: 1900 }, musique: { e: 'joie', m: 'smile', fx: 'notes', mv: 'rythme', t: 2200 },
-  aie: { e: 'plisse', b: 'inquiet', m: 'dents', mv: 'secoue', t: 1200 }, enhaut: { e: 'ouvert', y: -2.2, b: 'haut', m: 'o', t: 1400 },
+  aie: { e: 'plisse', b: 'inquiet', m: 'dents', mv: 'secoue', t: 1200 }, enhaut: { e: 'ouvert', y: -2.2, b: 'haut', m: 'petit', t: 1400 },
   reveil: { e: 'mi', b: 'haut', m: 'baille', mv: 'recule', t: 1700 },
 };
 /* Chaque coiffure est un personnage : un caractère, et une mimique « signature » en plus. */
 const TEMPER = {
   rieur: { n: { f: 'Rieuse', g: 'Rieur' }, bk: 3.4, l: ['rire', 'langue', 'fourire', 'clin', 'hourra'] },
   cool: { n: { f: 'Cool', g: 'Cool' }, bk: 5.2, l: ['encoin', 'clin', 'salut', 'regard', 'siffle'] },
-  timide: { n: { f: 'Timide', g: 'Timide' }, bk: 2.6, l: ['timide', 'cache', 'surpris', 'zen', 'enhaut'] },
-  curieux: { n: { f: 'Curieuse', g: 'Curieux' }, bk: 3.1, l: ['question', 'observe', 'surpris', 'etoiles', 'regard'] },
+  timide: { n: { f: 'Timide', g: 'Timide' }, bk: 2.6, l: ['timide', 'cache', 'clin', 'zen', 'enhaut'] },
+  curieux: { n: { f: 'Curieuse', g: 'Curieux' }, bk: 3.1, l: ['question', 'observe', 'clin', 'etoiles', 'regard'] },
   fonceur: { n: { f: 'Fonceuse', g: 'Fonceur' }, bk: 4.1, l: ['fonce', 'hourra', 'etoiles', 'salut', 'rire'] },
   reveur: { n: { f: 'Rêveuse', g: 'Rêveur' }, bk: 4.6, l: ['reve', 'siffle', 'zen', 'baille', 'etoiles'] },
 };
 const WHO = {
-  twa: ['cool', 'fier'], afro: ['fonceur', 'clin'], puffs: ['rieur', 'surpris'], puff: ['curieux', 'langue'], tresses: ['reveur', 'timide'], perles: ['rieur', 'siffle'],
+  twa: ['cool', 'fier'], afro: ['fonceur', 'clin'], puffs: ['rieur', 'salut'], puff: ['curieux', 'langue'], tresses: ['reveur', 'timide'], perles: ['rieur', 'siffle'],
   nattesbun: ['timide', 'etoiles'], chignon: ['curieux', 'fier'], locksf: ['cool', 'rire'], carre: ['timide', 'rire'], lisse: ['reveur', 'clin'], queue: ['fonceur', 'langue'],
   court: ['curieux', 'rire'], ras: ['cool', 'fonce'], degrade: ['fonceur', 'encoin'], waves: ['cool', 'langue'], afrocourt: ['rieur', 'fonce'], hightop: ['rieur', 'encoin'],
   twists: ['curieux', 'siffle'], boucles: ['reveur', 'langue'], locksg: ['reveur', 'encoin'], nattes: ['timide', 'hourra'], crete: ['fonceur', 'fourire'], chauve: ['timide', 'reve'],
@@ -3205,7 +3207,6 @@ function effet(id) { // petits dessins autour de la tête
   switch (id) {
     case 'larmes': return drop(78, 118) + drop(162, 118) + drop(68, 104) + drop(172, 104);
     case 'eclat': return spark(178, 74, 13) + spark(194, 98, 8) + spark(62, 70, 8);
-    case 'excl': return T(190, 82, '!', '#E8483C', 46);
     case 'quest': return T(190, 82, '?', '#2F7DE1', 42);
     case 'notes': return note(182, 78, '#8B5CF6', 1.15) + note(38, 96, '#E0457B', .9);
     case 'eclair': return P('M190 44 L172 74 L184 74 L176 100 L202 66 L189 66 L199 44Z', '#FFC928', W);
@@ -3407,6 +3408,7 @@ setInterval(() => {
     if (hh >= 20) avaDone('hibou');
     if (hh >= 4 && hh < 7) avaDone('levetot');
     if (ava.away) { ava.away = 0; avaDone('retour'); }
+    avaWorked();
     avaCheck();
   }
 }, 15000);
@@ -3448,18 +3450,31 @@ function avaCheck(quiet) {
   avaSave(ava);
   if (changed) { renderAvatar(); avaPopNext(); }
 }
+/* Le grand sourire avec étincelles est une récompense : toutes les 30 min de révision du jour,
+   à la fin d'une session Focus et au retour à l'accueil après une bonne lecture. */
+let avaSession = 0;
+const avaDuree = (m) => (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''));
+const avaDayMin = () => (ava.dayMin || {})[dayStr(new Date())] || 0;
+function avaWorked() { avaSession++; const m = avaDayMin(); if (m && m % 30 === 0) { avaPopQ.push({ bravo: m }); avaPopNext(); } }
+function avaHomeBravo() {
+  const m = avaSession; avaSession = 0; if (m < 15) return;
+  setTimeout(() => { avaSay('ava-bubble', `Bien bossé ! ${avaDuree(m)} de lecture.`, 5000); avaMimic(document.getElementById('ava-mini'), 'content'); }, 700);
+}
 const avaPopQ = []; let avaPopOn = false;
 function avaReward(t) { const s = avaSex(), k = t.r.f ? s : Object.keys(t.r)[0]; return { k, ids: t.r[k] }; }
 function avaWear(k, id) { return k === 'f' || k === 'g' ? { jewel: id } : k === 'hat' ? { hat: id, phones: 'aucun' } : k === 'phones' ? { phones: id, hat: 'aucun' } : { [k]: id }; }
 function avaPopNext() {
   if (avaPopOn || !avaPopQ.length) return; avaPopOn = true;
-  const t = avaPopQ.shift(), r = avaReward(t), el = document.createElement('div');
+  const t = avaPopQ.shift(), r = t.bravo ? { k: '' } : avaReward(t), el = document.createElement('div');
   el.className = 'tro-pop av2';
-  el.innerHTML = `<span class="tp-a">${avatarSVG(0, null, 'happy', 58, avaWear(r.k, r.ids[r.ids.length - 1]))}</span><span><b>Trophée débloqué !</b>${avaTxt(t.n)}<small>Tu gagnes : ${r.ids.map((x) => avaItemName(r.k, x)).join(' et ')}</small></span>`;
+  if (t.bravo) {
+    el.innerHTML = `<span class="tp-a">${avatarSVG(0, null, 'ok', 84)}</span><span><b>Bien bossé !</b>${avaDuree(t.bravo)} de révision aujourd'hui<small>${t.bravo % 60 === 0 ? 'Fais 5 minutes de pause, puis on continue.' : 'Continue comme ça, je suis avec toi.'}</small></span>`;
+    [350, 2150].forEach((ms) => setTimeout(() => avaMimic(el.querySelector('.tp-a'), 'content'), ms));
+  } else el.innerHTML = `<span class="tp-a">${avatarSVG(0, null, 'happy', 58, avaWear(r.k, r.ids[r.ids.length - 1]))}</span><span><b>Trophée débloqué !</b>${avaTxt(t.n)}<small>Tu gagnes : ${r.ids.map((x) => avaItemName(r.k, x)).join(' et ')}</small></span>`;
   document.body.appendChild(el); vib([15, 40, 15]); sfx('trophy');
   let over = false; const end = () => { if (over) return; over = true; el.classList.add('out'); setTimeout(() => { el.remove(); avaPopOn = false; avaPopNext(); }, 450); };
-  el.addEventListener('click', () => { end(); openAvatar(r.k); });
-  setTimeout(end, 4600);
+  el.addEventListener('click', () => { end(); if (!t.bravo) openAvatar(r.k); });
+  setTimeout(end, t.bravo ? 5400 : 4600);
 }
 
 /* ---------- Affichage ---------- */
@@ -3651,7 +3666,7 @@ function avaMimic(host, name) {
   const svg = host && host.querySelector('.ava-svg'); if (!svg) return 0;
   const o = JSON.parse(svg.dataset.o);
   if (o.mood === 'tired') name = 'reveil';
-  if (!name) { const l = AV.mimics(o).filter((m) => m !== avaLastMimic); name = l[Math.floor(Math.random() * l.length)]; }
+  if (!name) { const l = AV.mimics(o).concat(avaDayMin() >= 30 ? ['content', 'content'] : []).filter((m) => m !== avaLastMimic); name = l[Math.floor(Math.random() * l.length)]; }
   avaLastMimic = name; svg.classList.remove('look-g', 'look-d', 'look-h');
   return AV.play(svg, name);
 }
@@ -3699,6 +3714,7 @@ function avaMessage() {
   const pool = [];
   if (!ava.todayXp) pool.push(h < 12 ? 'Bonjour ! On révise un peu ce matin ?' : (h < 18 ? "On s'y met cet après-midi ? 10 minutes suffisent !" : 'Une petite révision avant de dormir ?'));
   if (N && N.xp - ava.xp <= (N.xp - AVA_LEVELS[lv].xp) * 0.15) pool.push(`Encore ${N.xp - ava.xp} XP et je deviens « ${N.name} » !`);
+  if (avaDayMin() >= 30) pool.push(`${avaDuree(avaDayMin())} de révision aujourd'hui, je suis ${avaSex() === 'f' ? 'fière' : 'fier'} de toi !`);
   if (s >= 3) pool.push(`🔥 ${s} jours d'affilée ! On ne lâche rien !`);
   pool.push('Une vidéo de QR code = +5 XP 😉', "Le Bac, c'est notre prochain level !", 'Je crois en toi !', 'Chaque minute de lecture me rend plus fort 💪');
   if (N) pool.push(`Au niveau ${lv + 2}, je gagne : ${avaItemName('outfit', N.o[0])} 👕`);
@@ -3938,9 +3954,10 @@ function focusDone() {
   sfx('done'); vib([30, 60, 30, 60, 60]);
   ava.focusN = (ava.focusN || 0) + 1; avaSave(ava);
   const ov = document.createElement('div'); ov.className = 'ava-lvup';
-  ov.innerHTML = `<div class="lv-box"><div class="lv-dance">${avatarSVG(avaLevel(ava.xp), null, 'happy', 140)}</div><b>Session réussie !</b><span>${min} min de concentration · +${bonus} XP</span></div>`;
+  ov.innerHTML = `<div class="lv-box"><div class="lv-dance">${avatarSVG(avaLevel(ava.xp), null, 'ok', 140)}</div><b>Session réussie !</b><span>${min} min de concentration · +${bonus} XP</span></div>`;
   document.body.appendChild(ov); ov.addEventListener('click', () => ov.remove());
-  setTimeout(() => ov.classList.add('out'), 2600); setTimeout(() => ov.remove(), 3000);
+  [250, 2000].forEach((ms) => setTimeout(() => avaMimic(ov.querySelector('.lv-dance'), 'content'), ms));
+  setTimeout(() => ov.classList.add('out'), 3700); setTimeout(() => ov.remove(), 4100);
   gainXP(bonus, 'focus' + Date.now()); avaCheck();
 }
 /* La pastille du minuteur se déplace : on la fait glisser où on veut (position retenue). */
