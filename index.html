@@ -921,6 +921,20 @@
   .wb { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .wb i { width: 100%; max-width: 26px; border-radius: 6px; background: rgba(35,160,106,.55); transition: height .5s cubic-bezier(.2,.9,.3,1); }
   .wb.today i { background: linear-gradient(180deg, #F4C542, #23a06a); } .wb span { font-size: 10.5px; color: rgba(255,255,255,.5); }
+  /* Sommaire et liens dans les pages */
+  .pdf-link { position: absolute; z-index: 2; border: 0; padding: 0; margin: 0; background: transparent; border-radius: 5px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pdf-link:hover { background: rgba(35,160,106,.10); }
+  .pdf-link:active, .pdf-link.on { background: rgba(35,160,106,.26); }
+  .pdf-link:focus-visible { outline: 2px solid #23a06a; }
+  #toc-list button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; background: transparent; color: #c9d6e6; font: inherit; font-size: 14px; line-height: 1.35; font-weight: 500; padding: 11px 12px 11px 24px; border-radius: 12px; cursor: pointer; }
+  #toc-list button span { flex: 1; min-width: 0; } #toc-list button b { color: rgba(255,255,255,.55); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #toc-list button.h { color: #fff; font-weight: 800; padding-left: 12px; margin-top: 8px; background: rgba(255,255,255,.05); } #toc-list button.h b { color: var(--gold); }
+  #toc-list button.cur { box-shadow: inset 0 0 0 2px #23a06a; background: rgba(35,160,106,.16); color: #fff; }
+  #toc-list button:active { background: rgba(35,160,106,.28); }
+  #toc-sheet .lub-panel { display: flex; flex-direction: column; overflow: hidden; height: 88vh; padding-bottom: 0; }
+  #toc-sheet .ava-x { position: absolute; float: none; top: 16px; right: 16px; margin: 0; } #toc-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 26px; }
+  #back-pill { position: fixed; left: 14px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 41; display: none; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 13px 16px 13px 11px; background: rgba(15,34,54,.96); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; box-shadow: 0 10px 26px rgba(0,0,0,.4); cursor: pointer; }
+  #back-pill.on { display: flex; } #back-pill .ico { width: 18px; height: 18px; color: var(--gold); }
   .lub-sheet { position: fixed; inset: 0; z-index: 92; background: rgba(5,12,22,.6); display: none; align-items: flex-end; justify-content: center; }
   .lub-sheet.open { display: flex; }
   .lub-panel { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: #0f2236; border-radius: 26px 26px 0 0; padding: 20px 20px 28px; box-sizing: border-box;
@@ -1145,6 +1159,7 @@
     <button class="logo-btn" id="home-btn" title="Accueil"><span class="ico" data-i="home"></span></button>
     <div id="book-head"><span id="book-title">Livre</span><span class="pageinfo" id="pageinfo">Page 1 / 1</span></div>
     <div class="topbar-right">
+      <button class="icon-btn" id="toc-btn" title="Sommaire" aria-label="Sommaire" style="display:none"><span class="ico" data-i="list"></span></button>
       <button class="icon-btn" id="cam-btn" title="Scanner un QR code avec l'appareil photo"><span class="ico" data-i="scan"></span></button>
       <button class="icon-btn" id="tools-btn" title="Outils : focus, éclairage nocturne, aide"><span class="ico" data-i="more"></span></button>
       <button class="icon-btn" id="wa-btn" title="Poser une question à l'équipe sur WhatsApp" style="display:none"><span class="ico" data-i="chat"></span></button>
@@ -1235,7 +1250,7 @@
     <section><div class="onb-art" id="onb-art2"></div><h3>Touche les QR codes</h3><p>Dans ton livre, chaque QR code a 4 coins verts qui clignotent. Touche-le : la vidéo d'explication s'ouvre directement. Pas besoin d'un deuxième téléphone !</p></section>
     <section><div class="onb-art" id="onb-art3"></div><h3>Fais grandir ton avatar</h3><p>Crée ton personnage. Chaque minute de lecture lui donne de l'XP : il évolue, débloque tenues, fonds et accessoires jusqu'à « Légende du BAC ». Mais s'il ne révise pas, il s'endort et perd des points !</p></section>
     <section><div class="onb-art" id="onb-art4"></div><h3>Ne rate aucune échéance</h3><p>Le compte à rebours du Bac est sur l'accueil. Ajoute aussi tes devoirs et interros : on te le rappelle la veille, et « Réviser » ouvre le bon livre.</p></section>
-    <section><div class="onb-art" id="onb-art5"></div><h3>Révise comme un pro</h3><p>Dans un livre, touche ⋯ : le mode focus lance un minuteur (tu peux le déplacer où tu veux) avec un bonus d'XP à la fin, et l'éclairage nocturne repose tes yeux le soir.</p></section>
+    <section><div class="onb-art" id="onb-art5"></div><h3>Révise comme un pro</h3><p>Dans un livre, touche ⋯ : le mode focus lance un minuteur (tu peux le déplacer où tu veux) avec un bonus d'XP à la fin, et l'éclairage nocturne repose tes yeux le soir. Le bouton ☰ ouvre le sommaire.</p></section>
   </div>
   <div class="onb-dots" id="onb-dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
   <button class="onb-next" id="onb-next">Suivant</button>
@@ -1279,6 +1294,11 @@
   <div class="cal-grid" id="cal-grid"></div>
   <p class="set-help">Vert : jour où tu as révisé. Plus c'est foncé, plus tu as lu longtemps.</p>
 </div></div>
+<div class="lub-sheet" id="toc-sheet"><div class="lub-panel">
+  <button class="ava-x" data-close>✕</button><h3>Sommaire</h3>
+  <div id="toc-list"></div>
+</div></div>
+<button id="back-pill" title="Revenir là où tu étais"><span class="ico" data-i="back"></span><span id="back-txt"></span></button>
 <div class="lub-sheet" id="tools-sheet"><div class="lub-panel">
   <button class="ava-x" data-close>✕</button><h3>Outils</h3>
   <div class="set-sec">Mode focus</div>
@@ -1486,6 +1506,7 @@ function switchToDoc(id) {
   const doc = docs.find((d) => d.id === id);
   if (doc) pageInfoEl.textContent = `Page ${doc.currentPage} / ${doc.numPages}`;
   if (doc) document.getElementById('book-title').textContent = doc.name;
+  if (doc && typeof updateTocBtn === 'function') updateTocBtn(doc);
   tabbar.style.display = docs.length > 1 ? 'flex' : 'none';
 }
 
@@ -1639,6 +1660,7 @@ async function renderPageInto(wrap, zoomMultiplier) {
 
   wrap.classList.add('loaded');
   wrap.dataset.rendered = '1';
+  if (typeof addPageLinks === 'function') addPageLinks(wrap, doc, num);
   wrap.dataset.renderedZoom = fast ? 'low' : String(zoomMultiplier);
   if (fast) {
     const sharpen = () => {
@@ -2210,6 +2232,7 @@ window.ICONS = {
   min: SVG('<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>'),
   plus: SVG('<path d="M12 5v14M5 12h14"/>'),
   minus: SVG('<path d="M5 12h14"/>'),
+  list: SVG('<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
   x: SVG('<path d="M18 6 6 18M6 6l12 12"/>'),
   flash: SVG('<path d="M18 6 6 18"/><path d="M8 2h8l-1 6H9z"/><path d="M9 8v4l-1 10h8l-1-10V8"/>'),
   image: SVG('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'),
@@ -2313,12 +2336,22 @@ async function patchBook(key, fields) {
   } catch (e) { /* pas grave */ }
 }
 
-/* Numéros de commande déjà tapés dans ce lecteur, du plus récent au plus ancien. */
+/* Numéros de commande déjà tapés dans ce lecteur, du plus récent au plus ancien.
+   Ils sont gardés à part des livres : si l'élève supprime ses livres puis les
+   rouvre, on ne lui redemande rien. Ils restent dans ce téléphone seulement. */
+const CODES_KEY = 'lub-codes';
+function savedCodes() { try { const c = JSON.parse(localStorage.getItem(CODES_KEY) || '[]'); return Array.isArray(c) ? c : []; } catch (e) { return []; } }
+function rememberCode(code) {
+  if (!code) return;
+  try { localStorage.setItem(CODES_KEY, JSON.stringify([code, ...savedCodes().filter((x) => x !== code)].slice(0, 20))); } catch (e) {}
+}
 async function knownPasswords() {
   const all = await LIB.all();
   all.sort((a, b) => (b.lastOpened || 0) - (a.lastOpened || 0));
-  return [...new Set(all.map((b) => b.password).filter(Boolean))].slice(0, 12);
+  return [...new Set([...savedCodes(), ...all.map((b) => b.password)].filter(Boolean))].slice(0, 20);
 }
+// Livres ouverts avant cette mise à jour : leurs numéros sont repris aussi.
+LIB.all().then((all) => all.forEach((b) => { if (b.password && !savedCodes().includes(b.password)) rememberCode(b.password); }));
 
 /* Ouvre un livre à partir de ses octets. Remplace l'ancienne
    ouverture : même comportement, plus la mémoire du numéro de
@@ -2373,6 +2406,7 @@ async function openBookBytes(buffer, name, key, blob) {
     return;
   }
   setBookLoading(0.85);
+  if (usedPassword) rememberCode(usedPassword);
   if (fromPack) setTimeout(() => toast('Numéro de commande reconnu.', 2600), 900);
 
   const lastPage = (rec && rec.lastPage) || 1;
@@ -2775,6 +2809,184 @@ function launchVideo(el, url) {
   }, 560);
 }
 
+
+/* ================= Sommaire et liens dans les pages =================
+   Comme dans les autres lecteurs : toucher une ligne du sommaire mène à
+   la bonne page. Le bouton « Sommaire » de la barre du haut affiche la
+   même liste en grand, plus facile à toucher sur un téléphone. */
+const TOC_ANGLAIS = [[4, 'INTRODUCTION : COMMENT UTILISER CE GUIDE'], [5, 'PARTIE 1 : GRAMMAR ESSENTIALS'], [5, '1.1 Present tenses (Simple & Continuous)'], [6, '1.2 Past tenses (Simple, Continuous, Perfect)'], [7, '1.3 Future forms & "be going to"'], [8, '1.4 Modal verbs'], [9, '1.5 The Passive Voice'], [10, '1.6 Reported Speech'], [11, '1.7 Conditionals (0, 1, 2, 3)'], [12, '1.8 Relative clauses'], [13, '1.9 Questions & question tags'], [14, '1.10 Prepositions & phrasal verbs'], [15, '1.11 Articles (a / an / the)'], [16, '1.12 Comparatives & superlatives'], [17, '1.13 Countable/uncountable nouns & quantifiers'], [18, '1.14 Gerunds & infinitives'], [19, '1.15 Word order & adjective order'], [20, 'PARTIE 2 : VOCABULARY BY THEME'], [20, 'Environment & Climate Change'], [21, 'Technology & Social Media'], [22, 'Education & School Life'], [23, 'Youth Unemployment & Entrepreneurship'], [24, 'Migration'], [25, "Gender Equality & Women's Rights"], [26, 'Health'], [27, 'Culture & Globalization'], [28, 'PARTIE 3 : EXAM SKILLS / MÉTHODOLOGIE'], [28, 'Reading comprehension strategy'], [29, 'Summary writing & note-taking'], [30, 'Essay / composition writing'], [31, 'Formal & informal letter / email writing'], [32, 'PARTIE 4 : SUJETS DE BAC BLANCS & CORRIGÉS'], [33, 'Sujet 1 : Environment'], [35, 'Sujet 2 : Technology'], [37, 'Sujet 3 : Education'], [39, 'Sujet 4 : Youth & Employment'], [41, 'Sujet 5 : Migration'], [43, 'Sujet 6 : Gender Equality'], [45, 'ANNEXES'], [45, 'Liste des verbes irréguliers'], [47, 'Mots de liaison utiles (linking words)'], [48, "Grille d'auto-évaluation"], [49, 'PARTIE 5 : CORRIGÉS GÉNÉRAUX'], [50, 'Corrigés des exercices de grammaire (1.1 à 1.15)'], [55, 'Corrigés des sujets de BAC (Sujet 1 à 6)']];
+
+/* Destination d'un lien du PDF -> numéro de page et hauteur dans la page. */
+async function destTarget(doc, dest) {
+  const d = typeof dest === 'string' ? await doc.pdfDoc.getDestination(dest) : dest;
+  if (!Array.isArray(d) || d[0] === null || d[0] === undefined) return null;
+  const num = typeof d[0] === 'object' ? (await doc.pdfDoc.getPageIndex(d[0])) + 1 : d[0] + 1;
+  if (!(num >= 1 && num <= doc.numPages)) return null;
+  const kind = d[1] && d[1].name;
+  const top = kind === 'XYZ' ? d[3] : kind === 'FitH' || kind === 'FitBH' ? d[2] : kind === 'FitR' ? d[5] : null;
+  let y = 0;
+  if (typeof top === 'number' && top > 0) {
+    const vp = (await getPageProxy(doc, num)).getViewport({ scale: 1 });
+    y = Math.min(1, Math.max(0, vp.convertToViewportPoint(0, top)[1] / vp.height));
+  }
+  return { num, y: y < 0.05 ? 0 : y };
+}
+
+/* Lignes de texte d'une page (le filigrane, en biais, est ignoré). */
+async function pageRows(doc, num) {
+  const page = await getPageProxy(doc, num), vp = page.getViewport({ scale: 1 });
+  const items = (await page.getTextContent()).items.filter((t) => t.str && t.str.trim() && Math.abs(t.transform[1]) < 0.01 && Math.abs(t.transform[2]) < 0.01)
+    .map((t) => { const [x, y] = vp.convertToViewportPoint(t.transform[4], t.transform[5]); return { x, y, w: t.width, h: t.height || Math.abs(t.transform[3]), s: t.str }; });
+  items.sort((a, b) => a.y - b.y || a.x - b.x);
+  const rows = [];
+  items.forEach((t) => { const r = rows[rows.length - 1]; if (r && Math.abs(r.y - t.y) < 3) r.t.push(t); else rows.push({ y: t.y, t: [t] }); });
+  rows.forEach((r) => { r.t.sort((a, b) => a.x - b.x); });
+  return { rows, W: vp.width, H: vp.height };
+}
+function joinItems(list) {
+  let out = '', end = null;
+  list.forEach((t) => { if (end !== null && t.x - end > 1 && !/\s$/.test(out) && !/^\s/.test(t.s)) out += ' '; out += t.s; end = t.x + t.w; });
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+/* Liens d'une page : ceux du PDF ; s'ils manquent sur le sommaire d'un livre
+   LEVEL UP BAC, on les retrouve grâce aux numéros de page écrits à droite. */
+function pageLinks(doc, num) {
+  doc.links = doc.links || {};
+  if (!doc.links[num]) doc.links[num] = (async () => {
+    const page = await getPageProxy(doc, num), vp = page.getViewport({ scale: 1 }), out = [];
+    for (const a of await page.getAnnotations({ intent: 'display' })) {
+      if (a.subtype !== 'Link' || !a.rect) continue;
+      const t = a.dest ? await destTarget(doc, a.dest).catch(() => null) : null;
+      const url = !t && /^https?:\/\//i.test(a.url || '') ? a.url : null;
+      if (!t && !url) continue;
+      const [x1, y1, x2, y2] = vp.convertToViewportRectangle(a.rect);
+      out.push({ x: Math.min(x1, x2) / vp.width, y: Math.min(y1, y2) / vp.height, w: Math.abs(x2 - x1) / vp.width, h: Math.abs(y2 - y1) / vp.height, num: t && t.num, to: t ? t.y : 0, url });
+    }
+    if (num <= 6 && !out.some((l) => l.num)) {
+      const { rows, W, H } = await pageRows(doc, num);
+      const all = rows.map((r) => joinItems(r.t)).join('').replace(/\s/g, ''); // lettres parfois espacées
+      const suite = num > 1 && doc.tocText === num - 1;
+      if ((suite || /levelupbac|englishplaybook/i.test(all) || (doc.numPages === 70 && /lesnotionsgénéralesdelalittérature/i.test(all))) && (suite || /sommaire|tabledesmati|tableofcontents/i.test(all) || (num === 2 && doc.numPages === 60 && /englishplaybook/i.test(all)))) {
+        const found = [];
+        rows.forEach((r) => {
+          const last = r.t[r.t.length - 1], m = last.s.trim().match(/^(\d{1,3})(?:\s*[·–-]\s*\d{1,3})?$/);
+          if (m && last.x > W * 0.78 && r.y < H * 0.94 && +m[1] > num && +m[1] <= doc.numPages) found.push({ x: 0.04, y: (r.y - last.h * 1.15) / H, w: 0.92, h: last.h * 1.6 / H, num: +m[1], to: 0, url: null });
+        });
+        if (found.length >= 4 && found.filter((l, i) => i && l.num < found[i - 1].num).length <= 1) { doc.tocText = num; out.push(...found); }
+      }
+    }
+    return out;
+  })().catch(() => []);
+  return doc.links[num];
+}
+
+async function addPageLinks(wrap, doc, num) {
+  if (wrap._links) return;
+  wrap._links = true;
+  if (num > 1 && num <= 6) await pageLinks(doc, num - 1);
+  (await pageLinks(doc, num)).forEach((l) => {
+    const el = document.createElement('button');
+    el.className = 'pdf-link';
+    el.style.cssText = `left:${l.x * 100}%;top:${l.y * 100}%;width:${l.w * 100}%;height:${l.h * 100}%`;
+    el.setAttribute('aria-label', l.num ? 'Aller à la page ' + l.num : 'Ouvrir le lien');
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (l.num) {
+        el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 500);
+        const back = { doc, num, top: viewer.scrollTop };
+        goToPage(doc, l.num, l.to).then(() => showBackPill(back));
+      } else {
+        addHistory({ t: l.url, s: 'livre', b: doc.name, p: num });
+        if (youtubeId(l.url)) launchVideo(el, l.url); else showQrSheet(l.url, 'livre');
+      }
+    });
+    wrap.appendChild(el);
+  });
+}
+
+async function goToPage(doc, num, y) {
+  const w = doc.container.querySelector(`.page-wrap[data-page-num="${num}"]`);
+  if (!w) return;
+  const vp = (await getPageProxy(doc, num)).getViewport({ scale: 1 });
+  w.style.aspectRatio = `${vp.width} / ${vp.height}`;
+  const place = () => { viewer.scrollTop += w.getBoundingClientRect().top - viewer.getBoundingClientRect().top + (y || 0) * w.offsetHeight - 8; };
+  place(); requestAnimationFrame(place);
+}
+let backTimer = null, backTo = null;
+async function showBackPill(b) {
+  backTo = b;
+  const toc = (await getToc(b.doc)).some((t) => t.from === b.num);
+  document.getElementById('back-txt').textContent = toc ? 'Sommaire' : 'Page ' + b.num;
+  document.getElementById('back-pill').classList.add('on');
+  clearTimeout(backTimer); backTimer = setTimeout(hideBackPill, 12000);
+}
+function hideBackPill() { clearTimeout(backTimer); document.getElementById('back-pill').classList.remove('on'); }
+document.getElementById('back-pill').addEventListener('click', () => {
+  hideBackPill();
+  if (backTo && backTo.doc.id === activeDocId) viewer.scrollTop = backTo.top;
+});
+
+/* Liste du sommaire : [{ title, num, to, h (grand titre), from (page du sommaire) }] */
+function getToc(doc) {
+  if (!doc.toc) doc.toc = (async () => {
+    const out = [];
+    for (let p = 1; p <= Math.min(doc.numPages, 12); p++) {
+      const links = (await pageLinks(doc, p)).filter((l) => l.num);
+      if (links.length < (out.length ? 1 : 4)) { if (out.length) break; continue; }
+      const { rows, W, H } = await pageRows(doc, p);
+      const texte = rows.map((r) => joinItems(r.t)).join('\n');
+      if (doc.numPages === 60 && /englishplaybook/i.test(texte.replace(/\s/g, ''))) return TOC_ANGLAIS.map(([num, title], i) => ({ title, num, to: 0, h: /^[A-ZÉÈ\d\s:&/'-]{6,}$/.test(title), from: i < 26 ? p : p + 1 }));
+      links.forEach((l) => {
+        const y0 = l.y * H - 1, y1 = (l.y + l.h) * H + 1, x0 = l.x * W - 2, x1 = (l.x + l.w) * W + 2;
+        const t = rows.flatMap((r) => r.t).filter((i) => { const cy = i.y - i.h * 0.35; return cy >= y0 && cy <= y1 && i.x >= x0 && i.x <= x1; }).sort((a, b) => a.x - b.x);
+        if (t.length > 1 && /^\d{1,3}$/.test(t[t.length - 1].s.trim())) t.pop();
+        const title = joinItems(t).replace(/[\s.·…_]*\d{0,3}$/, (m) => (/[.·…_]{3,}/.test(m) ? '' : m)).trim()
+          .replace(/ω\s*y\s*2/, 'ω²y').replace(/ SÉRIE ([ACD])$/, ' (Série $1)').replace(/ ET PH$/, ' ET pH');
+        const prev = out[out.length - 1];
+        if (!title || /^\d+$/.test(title) || (prev && prev.title === title && prev.num === l.num)) return;
+        const letters = title.replace(/[^A-Za-zÀ-ÿ]/g, '');
+        out.push({ title, num: l.num, to: l.to, h: /^(chapitre|chapter|partie|part|unit)\b/i.test(title) || (letters.length > 4 && letters.replace(/Série[ACD]$|pH$/, '') === letters.replace(/Série[ACD]$|pH$/, '').toUpperCase()), from: p });
+      });
+    }
+    if (out.length >= 4) return out;
+    // Autres PDF : le sommaire intégré au fichier, s'il existe.
+    const list = [], walk = async (nodes, depth) => {
+      for (const n of nodes || []) {
+        if (list.length >= 400) return;
+        const t = n.dest ? await destTarget(doc, n.dest).catch(() => null) : null;
+        if (t && n.title && n.title.trim()) list.push({ title: n.title.trim(), num: t.num, to: t.y, h: depth === 0, from: 0 });
+        if (depth < 2) await walk(n.items, depth + 1);
+      }
+    };
+    await walk(await doc.pdfDoc.getOutline(), 0);
+    return list.length >= 2 ? list : [];
+  })().catch(() => []);
+  return doc.toc;
+}
+function updateTocBtn(doc) {
+  const btn = document.getElementById('toc-btn');
+  btn.style.display = 'none'; hideBackPill();
+  // Laisse d'abord la première page s'afficher.
+  setTimeout(async () => { const t = await getToc(doc); if (doc.id === activeDocId) btn.style.display = t.length ? '' : 'none'; }, doc.toc ? 0 : 700);
+}
+async function openToc() {
+  const doc = docs.find((d) => d.id === activeDocId); if (!doc) return;
+  const toc = await getToc(doc); if (!toc.length) return;
+  let cur = -1; toc.forEach((t, i) => { if (t.num <= doc.currentPage && (cur < 0 || t.num >= toc[cur].num)) cur = i; });
+  const box = document.getElementById('toc-list'); box.innerHTML = '';
+  toc.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = (t.h ? 'h' : '') + (i === cur ? ' cur' : '');
+    b.innerHTML = `<span>${escapeHtml(t.title)}</span><b>${t.num}</b>`;
+    b.addEventListener('click', () => { closeSheet('toc-sheet'); hideBackPill(); sfx('tap'); goToPage(doc, t.num, t.to); });
+    box.appendChild(b);
+  });
+  openSheet('toc-sheet');
+  const c = box.querySelector('.cur');
+  box.scrollTop = c ? Math.max(0, c.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2) : 0;
+}
+document.getElementById('toc-btn').addEventListener('click', openToc);
 
 /* Toucher un QR code que la détection automatique n'a pas encore repéré :
    on lit juste la zone touchée et, si c'est un QR, la vidéo s'ouvre. */
@@ -3784,8 +3996,8 @@ document.querySelectorAll('.lub-sheet').forEach((s) => {
   // Exporter : un fichier JSON avec toute la progression (pas les livres).
   document.getElementById('set-export').addEventListener('click', async () => {
     const data = { app: 'levelupbac-reader', v: 1, date: new Date().toISOString(), local: {}, books: [] };
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('lub-')) data.local[k] = localStorage.getItem(k); }
-    try { data.books = (await LIB.all()).map((b) => { const c = Object.assign({}, b); delete c.blob; delete c.thumb; c.stored = false; return c; }); } catch (e) {}
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('lub-') && k !== CODES_KEY) data.local[k] = localStorage.getItem(k); } // jamais les numéros de commande
+    try { data.books = (await LIB.all()).map((b) => { const c = Object.assign({}, b); delete c.blob; delete c.thumb; delete c.password; c.stored = false; return c; }); } catch (e) {}
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
     const name = `levelupbac-sauvegarde-${dayStr(new Date())}.json`;
     try {
