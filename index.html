@@ -1109,9 +1109,9 @@
         <button class="dl-add" id="dl-add"><span class="ico" data-i="plus"></span>Ajouter un devoir ou une interro</button>
       </div>
       <div id="library"></div>
-      <p id="picker-text">Ouvre ton ebook LEVEL UP BAC (fichier PDF) ou scanne un QR code.</p>
+      <p id="picker-text">Ouvre ton ebook LEVEL UP BAC ou scanne un QR code. Tu peux aussi ouvrir tes propres cours en PDF.</p>
       <div class="action-grid">
-        <button class="action action-primary" id="picker-choose-btn"><span class="a-ico"><span class="ico" data-i="bookplus"></span></span><span class="a-t">Ouvrir un livre</span><span class="a-s">Ton ebook en PDF</span></button>
+        <button class="action action-primary" id="picker-choose-btn"><span class="a-ico"><span class="ico" data-i="bookplus"></span></span><span class="a-t">Ouvrir un livre</span><span class="a-s">Ebook ou cours en PDF</span></button>
         <button class="action" id="picker-cam-btn"><span class="a-ico"><span class="ico" data-i="scan"></span></span><span class="a-t">Scanner un QR</span><span class="a-s">Caméra ou photo</span></button>
       </div>
       <div class="quick">
@@ -1231,7 +1231,7 @@
 <div id="onb"><div class="onb-box">
   <button class="onb-skip" id="onb-skip">Passer</button>
   <div class="onb-track" id="onb-track">
-    <section><div class="onb-art" id="onb-art1"></div><h3>Ouvre ton livre</h3><p>Touche « Ouvrir un livre » et choisis ton ebook LEVEL UP BAC (le PDF reçu après ton achat). La première fois, entre ton numéro de commande : le lecteur s'en souvient.</p></section>
+    <section><div class="onb-art" id="onb-art1"></div><h3>Ouvre ton livre</h3><p>Touche « Ouvrir un livre » et choisis ton ebook LEVEL UP BAC (le PDF reçu après ton achat). Entre ton numéro de commande une seule fois : le lecteur s'en souvient. Tu peux aussi ouvrir tes propres cours en PDF.</p></section>
     <section><div class="onb-art" id="onb-art2"></div><h3>Touche les QR codes</h3><p>Dans ton livre, chaque QR code a 4 coins verts qui clignotent. Touche-le : la vidéo d'explication s'ouvre directement. Pas besoin d'un deuxième téléphone !</p></section>
     <section><div class="onb-art" id="onb-art3"></div><h3>Fais grandir ton avatar</h3><p>Crée ton personnage. Chaque minute de lecture lui donne de l'XP : il évolue, débloque tenues, fonds et accessoires jusqu'à « Légende du BAC ». Mais s'il ne révise pas, il s'endort et perd des points !</p></section>
     <section><div class="onb-art" id="onb-art4"></div><h3>Ne rate aucune échéance</h3><p>Le compte à rebours du Bac est sur l'accueil. Ajoute aussi tes devoirs et interros : on te le rappelle la veille, et « Réviser » ouvre le bon livre.</p></section>
@@ -1373,7 +1373,7 @@ function showPicker() {
   const hasDocs = docs.length > 0;
   document.getElementById('picker-text').textContent = hasDocs
     ? "Ouvre un autre livre, ou reviens à ta lecture."
-    : "Ouvre ton ebook LEVEL UP BAC (fichier PDF) ou scanne un QR code.";
+    : "Ouvre ton ebook LEVEL UP BAC ou scanne un QR code. Tu peux aussi ouvrir tes propres cours en PDF.";
   document.getElementById('picker-back-link').style.display = hasDocs ? 'block' : 'none';
   document.getElementById('picker-screen').style.display = 'flex';
   if (typeof avaHomeBravo === 'function') avaHomeBravo();
@@ -2313,6 +2313,13 @@ async function patchBook(key, fields) {
   } catch (e) { /* pas grave */ }
 }
 
+/* Numéros de commande déjà tapés dans ce lecteur, du plus récent au plus ancien. */
+async function knownPasswords() {
+  const all = await LIB.all();
+  all.sort((a, b) => (b.lastOpened || 0) - (a.lastOpened || 0));
+  return [...new Set(all.map((b) => b.password).filter(Boolean))].slice(0, 12);
+}
+
 /* Ouvre un livre à partir de ses octets. Remplace l'ancienne
    ouverture : même comportement, plus la mémoire du numéro de
    commande et de la dernière page. */
@@ -2327,24 +2334,34 @@ async function openBookBytes(buffer, name, key, blob) {
   const loadingTask = pdfjsLib.getDocument(opts);
   loadingTask.onProgress = (p) => { if (p && p.total) setBookLoading(0.3 + 0.5 * (p.loaded / p.total)); };
   let cancelled = false;
-  let usedPassword = null;
-  let triedSaved = !!opts.password;
-  if (opts.password) usedPassword = opts.password;
-  loadingTask.onPassword = (updatePassword, reason) => {
-    if (rec && rec.password && !triedSaved) {
-      triedSaved = true;
-      usedPassword = rec.password;
-      updatePassword(rec.password);
+  let usedPassword = opts.password || null;
+  let typed = false;      // l'élève a déjà tapé un numéro
+  let fromPack = false;   // ouvert avec le numéro d'un autre livre (même commande)
+  let tries = null;       // numéros à essayer sans rien demander
+  loadingTask.onPassword = async (updatePassword, reason) => {
+    // Pack : tous les livres ont le même numéro de commande. On essaie donc
+    // d'abord les numéros déjà connus, et on ne demande que si aucun ne marche.
+    if (!tries) tries = (await knownPasswords()).filter((x) => x !== usedPassword);
+    if (tries.length) {
+      usedPassword = tries.shift();
+      fromPack = !typed;
+      updatePassword(usedPassword);
       return;
     }
-    const wrong = reason === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD;
+    fromPack = false;
+    const wrong = typed && reason === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD;
     const msg = (wrong ? 'Numéro incorrect.\n\n' : '') +
       'Ce livre est protégé.\nEntre ton numéro de commande Chariow ' +
-      '(dans ton e-mail de confirmation ou dans « Mes achats »).\n' +
-      'Tu ne le taperas qu\'une fois : le lecteur s\'en souviendra.';
+      '(en haut de ta page d\'achat ou dans ton e-mail de confirmation).\n' +
+      'Tu ne le taperas qu\'une fois, même pour un pack.\n\n' +
+      'C\'est ton propre fichier ? Entre son mot de passe.';
     const pwd = window.prompt(msg, '');
     if (pwd === null) { cancelled = true; loadingTask.destroy(); return; }
+    typed = true;
     usedPassword = pwd.trim();
+    // Tapé en minuscules ou avec des espaces : on essaie aussi la bonne écriture.
+    const clean = usedPassword.replace(/\s+/g, '').toUpperCase();
+    if (clean !== usedPassword && /^SALE/.test(clean)) tries.push(clean);
     updatePassword(usedPassword);
   };
   let pdfDoc;
@@ -2356,6 +2373,7 @@ async function openBookBytes(buffer, name, key, blob) {
     return;
   }
   setBookLoading(0.85);
+  if (fromPack) setTimeout(() => toast('Numéro de commande reconnu.', 2600), 900);
 
   const lastPage = (rec && rec.lastPage) || 1;
   const record = Object.assign({}, rec || {}, {
